@@ -1,0 +1,948 @@
+font Ayame handjet Ayame.otf 0.7500 0.2500 0.7500 0.2500 0.6787 1.1312 0.7330
+font BR_SC courierprime BR_SC.ttf 0.8125 0.1875 0.8125 0.1875 0.6355 1.0592 0.6260
+font Badeen Badeen Badeen.ttf 1.1500 0.2500 1.1500 0.3000 1.0000 1.0000 0.7000
+font Bebas bebasneue Bebas.ttf 1.1733 0.1499 1.1733 0.1499 1.3025 1.2704 0.9020
+font BebasNeue_Bold bebasneue bebasneue_bold.ttf 0.7500 0.2500 0.8940 0.2500 0.9900 0.9972 0.7080
+font Big-clock6 gasoekone Big-clock6.ttf 0.7000 3.5400 0.7000 3.5400 0.9261 0.8575 0.6740
+font Blackout fjallaone Blackout.ttf 0.9250 0.0020 0.9250 0.0020 0.7568 1.0986 0.9250
+font Cotta syne Cotta.otf 0.7500 0.2500 0.7500 0.2500 0.9056 1.1364 0.7500
+font Delirium rubikglitch Delirium.ttf 0.7500 0.2500 0.9450 0.2500 0.6118 1.0196 0.7280
+font DeliriumNeon rubikgemstones DeliriumNeon.ttf 0.7500 0.2500 0.9450 0.2500 0.6067 1.0111 0.7280
+font Digit4 gasoekone Digit4.ttf 0.9280 0.2440 1.0560 0.2710 0.9045 0.9351 0.7350
+font Digit8 sairastencilone Digit8.ttf 0.9280 0.2440 1.0560 0.2710 0.9845 1.0086 0.7050
+font Electroharmonix handjet Electroharmonix.otf 0.9600 0.2400 0.9600 0.2400 1.1117 1.0293 0.6670
+font EncodeSansBold kalin EncodeSansBold.ttf 1.0300 0.2200 1.1285 0.2480 1.0000 1.0000 0.7500
+font EncodeSansLight ince EncodeSansLight.ttf 1.0300 0.2200 1.0610 0.2305 1.0000 1.0000 0.7490
+font Expanse oxanium Expanse.ttf 1.0000 0.2000 1.0000 0.2000 0.5791 0.9652 0.6660
+font Fontarian rubikbubbles Fontarian.otf 0.9956 0.3735 1.0225 0.4058 0.8237 1.3728 1.0090
+font FontsFree-Net-Carthart caveat FontsFree-Net-Carthart.ttf 0.7000 0.1500 0.7110 0.2000 0.3906 0.6196 0.3470
+font Future synemono Future.ttf 1.0100 0.2400 1.0100 0.2400 1.2453 1.1530 0.7610
+font Futurist-Fixed-width-Bold spacemono Futurist-Fixed-width-Bold.ttf 1.0200 0.2380 1.0200 0.2380 1.1345 1.0504 0.7500
+font Galada grandstander Galada.ttf 0.9280 0.2440 1.0560 0.2710 0.9099 1.0335 0.7100
+font Getaway blackopsone Getaway.ttf 0.9460 0.2750 0.9460 0.2760 0.8222 1.1543 0.7480
+font Gobold fjallaone Gobold.otf 1.1299 0.1807 1.1299 0.1807 1.0926 1.1675 0.9830
+font Gobold_long bebasneue Gobold_long.otf 1.0928 0.1758 1.0928 0.1758 0.8248 1.3746 0.9760
+font GoldenAge jersey20 GoldenAge.ttf 0.7500 0.1250 0.7500 0.1250 1.1460 1.0611 0.6250
+font Heathergreen bevan Heathergreen.otf 1.0718 0.2944 1.1338 0.2944 0.6412 1.0687 0.7160
+font Hollow rubikmarkerhatch Hollow.otf 1.1387 0.1880 1.1387 0.1880 0.8313 1.3856 0.9990
+font Hollow2 rubikvinyl Hollow2.otf 1.1265 0.1782 1.1265 0.1782 0.7870 1.3117 0.9890
+font Kenyen fjallaone Kenyen.otf 0.9960 0.2040 1.0700 0.2040 0.8088 0.9501 0.8000
+font LightPixel vt323 LightPixel.ttf 0.7500 0.2500 1.2000 0.3000 1.7500 1.7857 1.0000
+font Longest bebasneue Longest.otf 0.8516 0.2222 0.8516 0.2261 0.5730 0.9549 0.6780
+font Modak rubikbubbles Modak.ttf 0.9280 0.2440 1.0560 0.2710 0.9278 0.9524 0.7000
+font Neu rubikbubbles Neu.ttf 0.9000 0.1500 0.9000 0.2000 0.6400 1.0667 0.7840
+font Neumatic fjallaone Neumatic.otf 1.0000 0.2000 1.0000 0.2000 0.5444 0.9074 0.7640
+font PXtall jersey20 PXtall.ttf 0.7500 0.1875 0.7500 0.1875 0.6367 1.0611 0.6250
+font PlayfairDisplay tirnakli PlayfairDisplay.ttf 1.0820 0.2510 1.0820 0.2510 1.0000 1.0000 0.7230
+font Quartilla bodonimoda Quartilla.ttf 0.7000 0.3000 0.7000 0.3020 0.5046 0.8410 0.6770
+font Quartilla_thin tirnakli Quartilla_thin.ttf 0.7000 0.3000 0.7000 0.3020 0.5610 0.9350 0.6760
+font Rothefigh blackopsone Rothefigh.otf 1.6640 0.8710 1.6640 0.8710 1.0074 1.6790 1.0880
+font Sans_Bold bricolagegrotesque Sans_Bold.ttf 0.9600 0.2530 0.9640 0.2850 1.0168 1.0386 0.7000
+font Skewrom blackopsone Skewrom.otf 0.7880 0.2760 0.7880 0.2760 0.6074 1.0123 0.6560
+font Taller bebasneue Taller.ttf 1.2070 0.2030 1.2070 0.2030 0.8476 1.4127 1.0030
+font Templer vt323 Templer.ttf 0.8900 0.1290 0.8900 0.1290 0.8271 1.3786 0.7720
+font Varino syne Varino.otf 0.7500 0.2500 1.1690 0.2580 1.1700 1.0833 0.7150
+font astthillabeltaden caveat astthillabeltaden.otf 0.7620 0.2000 0.9460 0.2000 1.1339 1.2804 0.7170
+font bebasneue bebasneue bebasneue.ttf 0.9000 0.3000 0.9120 0.3000 1.0000 1.0000 0.7100
+font bebasneue_bold bebasneue bebasneue_bold.ttf 0.7500 0.2500 0.8940 0.2500 0.9900 0.9972 0.7080
+font bold bricolagegrotesque - 0.9270 0.2440 1.0560 0.2710 0.9693 1.0549 0.7110
+font cattyabrown caveat cattyabrown.ttf 1.0820 0.7800 1.0820 0.7800 0.8289 1.3446 0.7530
+font dot57 doto dot57.otf 1.0000 0.2000 1.1010 0.2000 1.0000 1.0086 0.7000
+font filled bevan filled.ttf 1.0700 0.1780 1.0700 0.1780 0.7254 1.2090 0.8100
+font filled1 rubikbubbles filled1.ttf 0.7590 0.2000 0.9290 0.2000 0.7826 0.9905 0.7280
+font general_sans bricolagegrotesque general_sans.ttf 1.0100 0.2400 1.0100 0.2440 1.0298 1.0178 0.6860
+font hollow rubikdoodleshadow Hollow.otf 1.1387 0.1880 1.1387 0.1880 0.8111 1.3518 0.9990
+font hollow1 rubikvinyl hollow1.ttf 0.7500 0.1000 0.9160 0.1000 0.7893 0.9708 0.7320
+font japanese3017 handjet japanese3017.ttf 0.6836 0.0977 0.6836 0.0977 1.1400 1.0556 0.6840
+font montserrat_bold bricolagegrotesque montserrat_bold.ttf 0.9680 0.2510 0.9680 0.2510 1.0928 1.0608 0.7150
+font ntype82 spacemono ntype82.ttf 1.0100 0.1900 1.0100 0.2020 0.8125 1.0504 0.7500
+font polyline rubikiso polyline.otf 1.0000 0.4297 1.0010 0.4297 1.2840 1.3903 1.0010
+font samsung7 bricolagegrotesque samsung7.ttf 0.9500 0.2830 1.1000 0.2830 0.9720 1.0979 0.7400
+font spaceage micro5 spaceage.ttf 1.0000 0.0000 1.0000 0.0000 2.1386 1.9802 0.9010
+font steelfish-rounded-bd fjallaone steelfish-rounded-bd.ttf 1.0510 0.1490 1.1240 0.1490 0.6366 0.9881 0.8320
+font subway majormonodisplay subway.ttf 0.7500 0.0000 0.7500 0.0000 0.6757 0.8682 0.6190
+font tallclock bebasneue tallclock.ttf 1.0040 0.4430 1.0040 0.4430 0.8485 1.4141 1.0040
+# Default
+0 L m w g=lt lg=lt v id=clock_frame
+1 C m w g=lc s=18 c=P90 t=%hh:mm
+# OnePlus
+0 L m w g=lt lg=lt v id=clock_frame
+1 C m w s=18 c=i t=%EEEE
+1 L m w
+2 C m w id=summary s=15 c=i t=NEVER SETTLE
+1 F m w lg=l-
+2 C m w s=20 c=i t=%HH:mm
+2 C m w s=20 c=P40 t=%HH:mm
+1 C m w id=oos_date s=10 c=i t=%dd MMMM
+# OnePlus 2
+0 L m w g=lc lg=lc v id=clock_frame
+1 L m w v
+2 C m w s=17 c=i t=%EEEE
+2 F m w lg=l-
+3 C m w s=54 c=i np t=%H:mm
+3 C m w s=54 c=#ff4444ff np t=%H
+2 L m w g=lc
+3 C w w s=15 c=i t=%dd MMM
+# Center
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 L m w g=cc
+3 C w w g=cc id=date s=12 c=i t=%EEE, d MMM
+2 C m w m=0,5,0,0 g=cc a=0.9 id=clock f=bold s=60 c=i t=%HH:mm
+# Simple
+0 L m w g=ct lg=ct id=clock_frame
+1 C w w m=0,0,4,0 g=rc id=clock s=10 c=i t=%HH:mm
+1 L w w g=-c
+2 C w w m=0,0,2,0 id=date s=10 c=i t=%EEE, d MMM
+# MIUI
+0 L m w g=lt lg=lt v id=clock_frame
+1 C m w s=50 c=i t=%HH:mm
+1 C m w m=0,-8,0,0 s=30 c=i up t=%EEE
+1 C m w m=0,-5,0,0 id=miui_date s=30 c=i t=%MM/dd
+# IDE
+0 L m w lg=lt id=clock_frame
+1 R m w g=l- lg=lt al=l
+2 L w w g=l- lg=lt v
+3 L m w g=l- lg=l-
+4 C w w id=textInclude f=bold s=8 c=i t=#include  
+4 C w w f=bold s=8 c=#3ddb86ff t=<string>
+3 L m w g=l- lg=l-
+4 C w w id=textUsingNamespace f=bold s=8 c=i t=using namespace  
+4 C w w id=textStd f=bold s=8 c=i t=std;
+3 L m w g=l- lg=l-
+4 C w w id=textIntMain f=bold s=8 c=i t=int main  
+4 C w w f=bold s=8 c=i t=()
+3 L m w g=l- lg=l-
+4 C w w f=bold s=8 c=i t={
+3 L m w g=l- lg=l-
+4 C w w id=textTimeDateDayMonth f=bold s=8 c=i t=      string time, date, day, month;
+3 L m w g=l- lg=l-
+4 C w w f=bold s=8 c=i t=      time =  "
+4 C w w id=clockTime s=8 c=#3ddb86ff ls=0.03 t=%kk:mm
+4 C w w p=-0.3,0,0,0 f=bold s=8 c=i t=";
+3 L m w g=l- lg=l-
+4 C w w f=bold s=8 c=i t=      day =  "
+4 C w w g=cc lg=c- id=clockDay s=8 c=#3ddb86ff ls=0.3 up t=%EEEE
+4 C w w p=-0.3,0,0,0 f=bold s=8 c=i t=";
+3 L m w g=l- lg=l-
+4 C w w f=bold s=8 c=i t=      date =  "
+4 C w w id=clockDate s=8 c=#0040ffff ls=0.03 t=%yyyy.MM.dd
+4 C w w p=-0.3,0,0,0 f=bold s=8 c=i t=";
+3 L m w g=l- lg=l-
+4 C w w f=bold s=8 c=i t=      month =  "
+4 C w w g=cc id=clockMonth s=8 c=#ff0000ff ls=0.3 up t=%MMMM
+4 C w w p=-0.3,0,0,0 f=bold s=8 c=i t=";
+3 L m w g=l- lg=l-
+4 C w w f=bold s=8 c=i t=      return 0;
+3 L m w g=l- lg=l-
+4 C w w f=bold s=8 c=i t=}
+# Moto
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w m=0,0,0,4 g=cc a=0.9 id=clock f=bold s=50 c=i t=%HH:mm
+2 L m w g=cc
+3 C w w g=cc id=date s=10 c=i t=%EEE, d MMM
+# Stylish
+0 L m m g=ct v
+1 L m w m=0,-20,0,0 lg=c- v id=overlap_layer
+2 C w w lg=c- id=text_date f=BR_SC s=100 c=i t=%dd
+2 C m w m=0,-60,15,0 g=cc lg=c- id=text_day f=FontsFree-Net-Carthart s=70 c=#fd1540ff t=%EEE
+2 L w w m=0,-5,0,0 lg=cc v
+3 C w w lg=c- id=text_time f=Sans_Bold s=14 c=i up t=%hh:mm a
+3 V 70 3 m=0,3,0,0 lg=c- b=rect:#fd1540ff:0 id=bottom_bar
+# Stylish 2
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w v
+2 C w w f=bold s=18 c=i np t=Sana güzel bir
+2 C w w m=0,2,0,0 f=bold s=11 c=i np t=%EEEE !
+2 L m w m=0,2,0,0 lg=lc
+3 F w w p=4,2,4,2 mw=22 mh=22 b=rect:i:7
+4 C w w lg=cc f=bold s=11 c=k np t=%HH
+3 L w m m=4,0,4,0 g=cc v
+4 L 3 3 lg=ct v b=rect:i:7
+4 V 0 8
+4 L 3 3 lg=cb v b=rect:i:7
+3 F w w p=4,2,4,2 mw=22 mh=22 b=rect:i:7
+4 C w w lg=cc f=bold s=11 c=k np t=%mm
+3 F w w m=8,0,0,0 p=6,2,6,2 mh=22 b=rect:P40:7
+4 C w w lg=cc s=11 c=i np t=%dd MMMM
+# Stylish 3
+0 L m w g=ct lg=ct v
+1 L w w lg=ct v
+2 F w w lg=ct
+3 C w w lg=cc a=0.5 f=montserrat_bold s=50 c=i np t=%HH mm
+3 C w w g=cc lg=cc f=montserrat_bold s=21 c=i np t=%EEEE
+2 C w w m=0,-10,0,0 lg=cc f=montserrat_bold s=14 c=i np t=%dd MMMM yyyy
+# Stylish 4
+0 L m w g=ct lg=ct v
+1 F 155 100 lg=cc b=win
+2 I 30 30 m=0,6,20,0 lg=r- id=user_profile_icon ic=kisi c=i
+2 L w w m=14,16,0,11 lg=lc v
+3 C w w m=0,0,0,1 s=11 c=P70 np t=@kullanici
+3 C w w m=0,0,0,1 s=8 c=i np t=Şu an
+3 C w w m=0,0,0,1 s=7 c=P80 np t=%kk • mm a
+3 C w w m=0,0,0,1 s=8 c=i np t=Bugün
+3 C w w m=0,0,0,1 s=7 c=P80 np t=%EEEE dd MMMM
+# Stylish 5
+0 L m w g=ct lg=ct v
+1 L w w g=cc
+2 L w w m=0,0,6,0 p=10,8,10,8 g=cc b=rect:i:7
+3 I 10 10 m=0,0,6,0 lg=cc ic=tarih c=k
+3 C w w lg=cc f=bold s=10 c=k np t=%dd MMMM
+2 L w w p=10,8,10,8 g=cc b=rect:n:7:2:i
+3 I 10 10 m=0,0,6,0 lg=cc ic=saat c=i
+3 C w w f=bold s=10 c=i np t=%EEEE
+1 L m w m=0,6,0,0
+2 C w w m=4,0,0,0 g=-c lg=cc f=bold s=10 c=i np t=%HH:mm
+2 V 0 m wt=1
+2 L w w m=5,0,5,0 lg=rc v
+3 C w w lg=r- id=user_name f=bold s=9 c=i np t=@kullanici
+3 C w w m=0,2,0,0 lg=r- id=device_name f=bold s=9 c=i np t=Nintendo Switch
+2 I 23 23 lg=rc id=user_profile_icon ic=kisi c=i
+# Stylish 6
+0 L m w g=lt lg=lt v id=clock_frame
+1 L w w g=lc lg=l- v
+2 C w w f=bold s=11 c=i np t=Merhaba!
+2 C w w f=bold s=7 c=i np t=%dd • MMMM • yyyy
+2 F 100 29 m=0,4,0,0 lg=cc
+3 V m m m=2,2,0,0 lg=rb b=rect:P40:0
+3 F m m m=0,0,2,2 lg=cc b=rect:i:0
+4 C w w lg=cc f=bold s=12 c=k np t=%EEEE
+2 L 100 w m=0,4,0,0 p=2,0,0,0 g=lc lg=cc
+3 V 0 1 wt=1 b=rect:i:0
+3 C w w m=8,0,0,0 f=bold s=7 c=i np t=%HH • mm
+# Stylish 7
+0 L m w g=ct lg=ct v
+1 L w w lg=cc v
+2 V m 50 m=0,20,0,10 b=rect:P40:10
+2 L w w m=0,-80,0,0 lg=cc v
+3 L w w lg=c-
+4 L w w m=10,2,0,0 g=cc v
+5 F 38 38 b=rect:i:999
+6 I 32 32 lg=cc id=user_profile_icon ic=kisi c=i
+5 C w w m=0,4,0,0 id=user_name f=bold s=7 c=i np t=@kullanici
+4 L w w m=6,20,10,0 lg=ct
+5 V 1 16 lg=lc b=rect:i:0
+5 L w w m=6,4,0,0 g=cc v
+6 C w w f=bold s=17 c=i np t=%HH • mm
+6 C w w f=bold s=8 c=i np t=%dd MMMM
+3 F w w m=0,5,0,0 p=6,3,6,3 lg=ct b=rect:i:6
+4 C w w lg=cc f=bold s=13 c=P40 ls=0.2 up np t=%EEEE
+# Stylish 8
+0 L m w g=lt lg=lt v id=clock_frame
+1 C w w m=0,0,0,2 f=astthillabeltaden s=60 c=i np t=% EEEE 
+1 F w w m=0,-10,0,0
+2 L w w m=10,0,0,0 v
+3 C w w f=bold s=10 c=i np t=%HH : mm  |  dd MMM
+# Stylish 9
+0 L m w g=ct lg=ct v
+1 F w w lg=cc
+2 L 150 50 lg=ct b=sky
+3 L w w m=0,0,0,5 g=-c lg=lc v
+4 C w w m=6,0,0,0 lg=lc f=japanese3017 s=16 c=i ls=0.05 np t=%HH : mm
+2 C w w m=0,32,0,0 lg=rb f=cattyabrown s=19 c=i np t=%EEEE
+# Stylish 10
+0 L m w g=ct lg=ct v
+1 F 83 83 lg=ct b=star
+2 C w w lg=cc f=bold s=9 c=i np t=%HH • mm
+1 C w w lg=ct f=bold s=7 c=i ls=0.1 up np t=%dd MMM | EEE
+# Text
+0 L m m lg=lc v
+1 C w w m=2,0,0,4 id=its_text s=28 c=P70 t=Saat
+1 C w w m=2,0,0,4 id=word_clock s=30 c=i t=@saatyazi
+1 C w w m=2,0,0,0 id=word_min s=30 c=i t=@dakikayazi
+# LifeStyle
+0 L m w g=ct lg=ct v id=clock_frame
+1 C w w m=0,0,0,63 id=life_text f=PlayfairDisplay s=40 c=i ls=0.4 np t=LIFE
+1 C w w m=0,0,0,4 id=date f=Cotta s=15 c=i t=%d/M
+1 C w w m=0,0,0,4 id=clock f=Cotta s=32 c=i t=%HH:mm
+1 C w w m=0,0,0,4 id=day f=Cotta s=15 c=i t=%EEE
+# Android 9 Vibe
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w m=0,6,0,0 g=cc s=35 c=i np t=%HH:mm
+1 C m w g=cc s=10 c=i np t=%EEEE, dd MMMM
+# NothingOS 1
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc s=12 c=i t=%EEE, d MMM
+1 C m w g=cc f=subway s=70 c=i np t=%HHmm
+# NothingOS 2
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc s=10 c=i t=%EEE, d MMM
+1 C m w g=cc f=ntype82 s=55 c=i t=%H:mm
+# Stacked
+0 L m w m=10,0,10,0 g=ct lg=ct v id=clock_frame
+1 C w w m=0,0,0,-5 g=cc f=bold s=35 c=i t=%HH
+1 C m w m=0,-5,0,0 g=c- lg=c- f=bold s=35 c=i t=%mm
+1 C m w m=0,-6,0,0 g=c- lg=c- s=20 c=P80 up t=%EEE
+1 C w w s=6 c=i up t=%MMMM
+1 C w w s=6 c=i up t=%dd - yyy
+# X Factor
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w w m=0,5,0,0
+2 C w w s=20 c=P40 t=·
+2 C w w s=20 c=Q40 t=·
+1 C w w m=0,-10,0,0 id=day s=20 c=i t=%EEEE
+1 L m w g=c- lg=c-
+2 C w w id=date s=14 c=P70 t=%dd MMM
+2 C w w m=6,0,6,0 s=14 c=i t=x
+2 C w w id=time s=14 c=i t=%HH:mm
+# Simple Analog
+0 F m m g=cc
+1 A w w id=analog_clock
+# Block
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w w
+2 C w w m=0,0,10,-10 g=cc f=bebasneue s=100 c=P95 np t=%HH
+2 L w m m=-0,30,0,0 lg=c- r=90
+3 C w w m=0,45,0,0 g=cc f=bebasneue_bold s=8 c=i ls=0.3 up np t=%yyyy
+1 L w w m=0,-50,0,0
+2 L w w m=0,50,-0,0 v r=-90
+3 C w w f=bebasneue s=8 c=i ls=0.3 up np t=%EEE
+3 C w w f=bebasneue s=8 c=i ls=0.3 up np t=%dd - MMM
+2 C w w g=c- lg=c- f=bebasneue s=125 c=Q80 np t=%mm
+# Bubble
+0 L m w g=ct lg=ct id=clock_frame
+1 F w w
+2 V 125 125 m=25,30,0,0 b=rect:n:999:1:P50 c=i
+2 L w w g=cc mw=126 mh=126 b=rect:P95:999
+3 C w w f=general_sans s=56 c=P10 t=%HH
+3 C w w m=3,12,0,0 f=general_sans s=24 c=P10 t=%MM
+2 L w w m=70,135,0,0 g=cc mw=54 mh=54 b=rect:Q80:999
+3 C w w g=cc f=general_sans s=8 c=Q10 up t=%dd MMM
+2 L 30 30 m=135,61,0,0 g=cc mw=54 mh=54 b=rect:Q80:999
+3 C w w g=cc f=general_sans s=10 c=Q95 up t=%ss
+# Label
+0 L m w g=lt lg=lt v id=clock_frame
+1 C m w s=25 c=i t=%EEEE
+1 F m w lg=l-
+2 C m w s=25 c=i t=%HH:mm
+2 C m w s=25 c=P70 t=%HH:mm
+1 C m w m=4,0,0,0 id=oos_date s=10 c=i t=%dd MMMM
+# iOS
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i t=%EEE, d MMM
+1 C m w m=0,2,0,0 g=cc f=tallclock s=140 c=i t=%HHmm
+# Taden
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w w g=cc lg=cc v
+2 C w w m=0,0,0,4 f=astthillabeltaden s=70 c=i np t=% EEEE 
+2 C w w f=bold s=15 c=i np t=%HH : mm  |  dd MMM
+# Mont
+0 L m w g=ct lg=ct v id=clock_frame
+1 F w w lg=ct
+2 C w w lg=cc a=0.5 f=montserrat_bold s=48 c=i np t=%HH mm
+2 C w w g=cc lg=cc f=montserrat_bold s=21 c=i np t=%EEEE
+1 C w w m=0,-10,0,0 lg=cc f=montserrat_bold s=14 c=i np t=%dd MMMM yyyy
+# Encode
+0 L m m g=ct v id=clock_frame
+1 C w w lg=cc id=hour_text f=EncodeSansBold s=50 c=i t=%HH
+1 C w w m=0,-2,0,0 lg=cc id=minute_text f=EncodeSansLight s=50.5 c=i t=%mm
+1 C w w m=0,2,0,0 lg=cc id=am_pm_text f=EncodeSansLight s=12 c=i t=%a - EEE, d MMM
+# NOS 3
+0 A 200 200 lg=cc
+# Anci Outline
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w w g=ct lg=ct
+2 L w w p=8,8,8,8 v b=rect:n:20:2.5:P80
+3 C w w p=5,5,5,5 g=cc lg=cc b=rect:s:64 al=l id=lsclock8_a s=18 c=P90 t=% HH 
+3 C w w p=5,5,5,5 g=r- lg=r- b=rect:s:64 id=lsclock8_b s=8 c=P90 t=% mm 
+2 L w w v
+3 L w w g=cc lg=cc
+4 C w w p=8,8,8,8 b=rect:n:20:2.5:P80 id=lsclock8_d s=8 c=P90 t=% dd MMMM 
+3 L 50 1.8 m=0,2.5,0,0 lg=cc b=rect:P90:70
+3 L 35 1.25 m=0,2.5,0,0 lg=cc b=rect:P90:70
+3 L 50 1.8 m=0,2.5,0,2.5 lg=cc b=rect:P90:70
+3 C w w p=8,8,8,8 g=cc lg=cc b=rect:n:20:2.5:P80 id=lsclock8_c s=8 c=P90 t=% EEEE 
+# Anci Ovalium
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w -10 g=cc lg=cc
+1 F w w g=cc lg=cc
+2 O 125 125 g=cc lg=cc
+2 L w w g=cc lg=cc v
+3 L w 20 g=cc lg=cc
+3 L w w g=cc lg=cc
+4 C w w id=lsclock9_d s=7.5 c=P90 t=% dd MMMM 
+4 L 2.5 8 lg=cc b=rect:P90:70
+4 C w w id=lsclock9_e s=7.5 c=P90 t=% EEEE
+3 L w 15 g=cc lg=cc
+3 L w w g=cc lg=cc v
+4 L w w g=cc lg=cc
+5 C w w g=cc lg=cc id=lsclock9_a f=bold s=15 c=P90 t=% HH
+5 C w w g=cc lg=cc id=lsclock9_c f=bold s=22.5 c=n t=%    
+4 L w w g=cc lg=cc
+5 C w w g=cc lg=cc id=lsclock9_c f=bold s=22.5 c=n t=%     
+5 C w w g=cc lg=cc id=lsclock9_c f=bold s=15 c=P90 t=%mm
+3 L w 10 g=cc lg=cc
+# Anci Rectangle
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w -10 g=cc lg=cc
+1 F w w g=cc lg=cc
+2 O 150 150 g=cc lg=cc
+2 L w w g=cc lg=cc v
+3 C w w g=cc lg=cc id=lsclock9_a f=bold s=22.5 c=P90 t=% HH
+3 C w w g=cc lg=cc id=lsclock9_b s=10 c=P90 t=% 
+3 C w w g=cc lg=cc id=lsclock9_c f=bold s=22.5 c=P90 t=% mm
+1 L w w m=0,-15,0,0 g=cc lg=cc
+2 C w w id=lsclock9_d s=7.5 c=P90 t=% dd MMMM 
+2 L 2.5 8 lg=cc b=rect:P90:70
+2 C w w id=lsclock9_e s=7.5 c=P90 t=% EEEE
+# Anci Wallet
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w -10 g=cc lg=cc
+1 F w w g=cc lg=cc
+2 O 125 125 g=cc lg=cc
+2 L w w g=cc lg=cc v
+3 L w 20 g=cc lg=cc
+3 L w w m=0,0,0,2.5 p=0,0,0,3 g=cc lg=cc
+4 C w w id=lsclock9_d s=7 c=P90 t=% dd MMMM 
+4 L 2.5 8 lg=cc b=rect:P90:70
+4 C w w id=lsclock9_e s=7 c=P90 t=% EEEE
+3 L w 15 g=cc lg=cc
+3 L w w g=cc lg=cc v
+4 L w w g=cc lg=cc
+5 C w w g=cc lg=cc id=lsclock9_a f=bold s=22.5 c=P90 t=% HH
+5 C w w g=cc lg=cc id=lsclock9_c f=bold s=22.5 c=n t=%   
+4 L w w g=cc lg=cc
+5 C w w g=cc lg=cc id=lsclock9_c f=bold s=22.5 c=n t=%   
+5 C w w g=cc lg=cc id=lsclock9_c f=bold s=22.5 c=P90 t=% mm
+3 L w 10 g=cc lg=cc
+# Anci Clavicula
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w 10
+1 L w w g=ct lg=ct
+2 C w w id=lsclock10_a s=20 c=P90 t=%EEEE 
+2 C w w p=5,0,7.5,0 b=rect:P90:12 id=lsclock10_c s=20 c=P90 t=%dd
+1 L w w g=ct lg=ct
+2 C w w p=7.5,0,7.5,0 b=rect:P90:12 id=lsclock10_d s=20 c=P90 t=%MMM
+2 C w w id=lsclock10_e s=20 c=P90 t=% HH:mm
+2 C w w id=lsclock10_b s=10 c=P90 t=% 
+1 L 75 2.5 m=0,7.5,0,0 lg=cc b=rect:P90:70
+1 L 50 1.825 m=0,2.5,0,0 lg=cc b=rect:P90:70
+1 L 35 1.25 m=0,2.5,0,0 lg=cc b=rect:P90:70
+# Anci KLN
+0 L m w g=ct lg=ct v id=clock_frame
+1 F w w g=cc lg=cc
+2 V 100 100 g=cc lg=cc b=slant c=i
+2 L w w g=cc lg=cc v
+3 L w w g=cc lg=cc
+4 C w w m=0,0,0,0.5 g=cc lg=cc f=bold s=8.5 c=n t=%   
+4 C w w m=0,0,0,0.5 g=cc lg=cc id=anci_analog_clockdate13 f=bold s=8.5 c=P90 t=%k:mm
+3 L w w g=cc lg=cc
+4 C w w m=0,0.5,0,0 g=cc lg=cc f=bold s=8.5 c=P90 t=%EEE dd
+4 C w w m=0,0.5,0,0 g=cc lg=cc f=bold s=8.5 c=n t=%   
+# Anci Miring
+0 L m w g=ct lg=ct v id=clock_frame
+1 F w w g=cc lg=cc
+2 V 100 100 g=cc lg=cc b=frame c=i
+2 L w w g=cc lg=cc v
+3 L w w g=cc lg=cc
+4 C w w g=cc lg=cc f=bold s=20 c=P90 t=%HH
+4 L 15 w g=cc lg=cc
+4 C w w g=cc lg=cc s=20 c=P90 t=%mm
+3 L w 5 g=cc lg=cc
+3 C w w p=0,3.75,0,0 g=cc lg=cc f=bold s=10 c=P90 t=%EEE dd
+# Anci Scapula
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w 5
+1 L w w m=0,0,0,-10 g=cc lg=cc
+2 C w w g=cc lg=cc al=l id=lsclock8_a s=45 c=P90 t=%HH
+2 C w w m=0,0,0,-10 g=cc lg=cc al=l s=25 c=n t=%    
+1 L w w m=0,0,0,-10 g=cc lg=cc
+2 C w w m=0,0,0,-10 g=cc lg=cc al=l s=25 c=n t=%    
+2 C w w g=cc lg=cc id=lsclock8_b s=45 c=P90 t=%mm
+1 L w w g=cc lg=cc
+2 C w w id=lsclock8_d s=10 c=P90 t=%dd MMMM
+2 C w w id=lsclock8_e s=10 c=P90 t=%, yyy
+1 C w w g=cc lg=cc id=lsclock8_c s=10 c=P90 t=%EEEE
+# Anci Sternum
+0 L m w g=rt lg=rt v id=clock_frame
+1 L w 12.5
+1 L w w g=rt lg=rt
+2 C w w id=lsclock9_d s=12 c=P90 t=%dd MMMM 
+2 L 2.5 12.5 lg=cc b=rect:P90:70
+2 C w w id=lsclock9_e s=12 c=P90 t=% EEEE
+1 L w w g=rt lg=rt
+2 C w w id=lsclock9_a s=50 c=P90 t=%HH
+2 C w w id=lsclock9_b s=50 c=P90 t=%:
+2 C w w id=lsclock9_c s=50 c=P90 t=%mm
+# Spark Circle
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w w g=cc lg=cc
+2 F 50 75 g=cc lg=cc
+3 V m m g=cc lg=cc a=0.5 b=rect:s:64 c=i
+3 L m m g=cc lg=cc v
+4 C w w g=cc lg=cc f=bold s=15 c=i up t=%EEE
+4 C w w g=cc lg=cc f=bold s=15 c=i up t=%dd
+2 V 3 0
+2 L w w g=cc lg=lc v
+3 C w w g=cc lg=lc f=bold s=13 c=P90 up t=%MMMM
+3 C w w g=cc lg=lc f=bold s=13 c=P90 t=%yyyy
+3 C w w g=cc lg=lc f=bold s=11.5 c=Q90 t=%kk:mm
+# Spark List
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w w g=cc lg=cc v
+2 C w w m=0,0,0,-8 g=cc lg=cc id=timeclock1 s=60 c=i ls=0.05 up t=%kk
+2 V 24 8 g=cc lg=cc a=0.5 b=rect:P90:64 c=i
+2 C w w m=0,-8,0,0 g=cc lg=cc id=timeclock2 s=60 c=i ls=0.05 up t=%mm
+1 F 64 19 m=0,-5,0,0 g=cc lg=cc
+2 V m m g=cc lg=cc a=1 b=rect:n:64:4:P90 c=i
+2 V m m p=2,2,2,2 g=cc lg=cc a=0.5 b=rect:P90:64 c=i
+2 C w w g=cc lg=cc id=date f=bold s=9 c=P90 t=%EEE, dd MMM
+# HyperOS
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w m=0,-35,0,0 g=c- lg=c-
+2 L w w
+3 C w w f=Neumatic s=145 c=i np t=%HH
+3 C w w f=Neumatic s=145 c=P90 np t=%mm
+1 C w w m=0,-15,0,0 lg=cc f=general_sans s=7.5 c=i up np t=%EEE, dd/MM
+# iOS 2
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i t=%EEE, d MMM
+1 C m w m=0,-3,0,0 g=cc f=Gobold s=65 c=i t=%HHmm
+# iOS 3
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i t=%EEE, d MMM
+1 C m w m=0,-2.5,0,0 g=cc f=Hollow s=65 c=i t=%HHmm
+# iOS 4
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i t=%EEE, d MMM
+1 C m w m=0,-5,0,-20 g=cc f=Longest s=160 c=i t=%HHmm
+# iOS 5
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i t=%EEE, d MMM
+1 C m w m=0,2.5,0,-45 g=cc f=Quartilla s=200 c=i t=%HHmm
+# iOS 6
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w m=0,0,0,-5 g=cc f=samsung7 s=10 c=i t=%EEE, d MMM
+1 C m w m=0,-15,0,-10 g=cc f=Kenyen s=100 c=i t=%HHmm
+# iOS 7
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i t=%EEE, d MMM
+1 L w w m=0,0,0,-45 g=cc lg=c-
+2 C w w m=0,2.5,0,0 g=cc f=Quartilla s=195 c=i t=%HH
+2 C w w m=0,2.5,0,0 g=cc f=Quartilla s=195 c=i t=%mm
+# iOS 8
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w m=0,0,0,-5 g=cc f=Kenyen s=90 c=i t=%HHmm
+1 C m w g=cc f=bold s=10 c=i t=%EEE, d MMM
+# iOS 9
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i t=%EEE, d MMM
+1 L w w m=0,0,0,-15 g=cc lg=c-
+2 C w w m=0,2.5,0,0 g=cc f=Ayame s=120 c=i t=%HH
+2 C w w m=0,2.5,0,0 g=cc f=Ayame s=120 c=i t=%mm
+# iOS 10
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w m=0,0,0,-2.5 g=cc f=Bebas s=10 c=i t=%EEE, d MMM
+1 C w w m=0,-10,0,-30 g=cc lg=cc f=Longest s=195 c=i t=%HHmm
+# iOS 11
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w m=0,0,0,-5 g=cc f=Kenyen s=65 c=i t=%HH:mm
+1 C m w g=cc f=bold s=8 c=i t=%EEE, d MMM
+# iOS 12
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i t=%EEE, d MMM
+1 C m w m=0,-3,0,0 g=cc f=Gobold s=65 c=i t=%HH:mm
+# iOS 13
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=7.5 c=i np t=%EEE, d MMM
+1 C m w m=0,-5,0,0 g=cc f=Expanse s=70 c=i np t=%HH:mm
+# iOS 14
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i np t=%EEE, d MMM
+1 C m w m=0,2,0,0 g=cc f=Varino s=40 c=i np t=%HH:mm
+# iOS 15
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w m=0,5,0,0 g=cc f=Quartilla s=120 c=i t=%hh:mm
+# iOS 16
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w m=0,5,0,0 g=cc f=Templer s=120 c=i t=%hhmm
+# iOS 17
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w m=0,5,0,0 g=cc f=Templer s=120 c=i t=%hh:mm
+# iOS 18
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 L w w g=cc lg=c-
+3 C w w m=0,5,0,0 g=cc f=Quartilla_thin s=120 c=i t=%HH
+3 C w w m=0,5,0,0 g=cc f=Quartilla_thin s=120 c=i t=%mm
+# iOS 19
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=Quartilla_thin s=120 c=i t=%hh:mm
+2 C m w g=cc f=bold s=12 c=i t=%dd MMM yyyy
+# Big 1
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w m=0,5,0,0 g=cc id=date_text f=Bebas s=10 c=i up t=%EEEE, d MMMM
+1 C w w m=0,-5,0,0 lg=cc id=hour_text f=Hollow2 s=100 c=i t=%HH
+1 C w w m=0,-7.5,0,0 lg=cc id=minute_text f=Gobold s=100 c=i t=%mm
+# Big 2
+0 L m w g=ct lg=ct v id=clock_frame
+1 C w w m=0,5,0,0 lg=cc id=hour_text f=Hollow2 s=100 c=i t=%HH
+1 C w w m=0,-7.5,0,0 lg=cc id=minute_text f=Hollow2 s=100 c=i t=%mm
+# Big 3
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc id=date_text f=Bebas s=8 c=i up t=%EEEE, d MMMM
+1 C w w m=0,4,0,0 lg=cc id=hour_text f=Blackout s=70 c=i np t=%HH
+1 C w w m=0,4,0,0 lg=cc id=minute_text f=Blackout s=70 c=i np t=%mm
+# Big 4
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w m=0,5,0,0 g=cc id=date_text f=Bebas s=10 c=i up t=%EEEE, d MMMM
+1 C w w m=0,-7.5,0,0 lg=cc id=hour_text f=Bebas s=100 c=i t=%HH
+1 C w w m=0,-7.5,0,0 lg=cc id=minute_text f=Gobold s=100 c=i t=%mm
+# Sweet
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=general_sans s=10 c=i t=%dd MMM yyyy
+1 C m w m=0,0,0,-20 g=cc f=Fontarian s=75 c=i t=%HHmm
+# Pixel
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w m=0,0,0,-3 g=cc lg=cc f=LightPixel s=60 c=i t=%HHmm
+1 C m w g=cc lg=cc f=GoldenAge s=10 c=i t=%dd MMM yyyy
+# Samurai
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w m=0,0,0,-2.5 g=cc lg=cc f=general_sans s=10 c=i t=%dd MMM yyyy
+1 C m w m=0,-3,0,0 g=cc lg=cc f=Electroharmonix s=60 c=i t=%HHmm
+# Gateway
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc lg=cc f=general_sans s=10 c=i t=%dd MMM yyyy
+1 C m w m=0,-3,0,-3 g=cc lg=cc f=Getaway s=65 c=i t=%HHmm
+# Tall clock
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc f=bold s=10 c=i np t=%dd MMM yyyy
+1 L w w m=0,-30,0,-20 g=cc lg=c-
+2 C w w g=cc f=Heathergreen s=170 c=i np t=%HH
+2 C w w g=cc f=Heathergreen s=170 c=i np t=%mm
+# GoBold monet
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w m=24,12,24,0 g=-c
+2 C 0 w g=l- wt=1 f=bold s=12 c=P60 t=%d MMM EEE
+1 L w w m=0,0,0,-90 g=cc lg=c-
+2 C w w m=0,2,0,0 g=cc f=Gobold_long s=100 c=P60 np t=%HH
+2 C w w m=0,2,0,0 g=cc a=0.8 f=Gobold_long s=100 c=P90 np t=%mm
+# GoBold
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w m=24,12,24,0 g=-c
+2 C 0 w g=l- wt=1 f=bold s=14 c=i t=%EEE, d MMM
+1 L w w m=0,0,0,-90 g=cc lg=c-
+2 C w w m=0,5,0,0 g=cc f=Gobold_long s=100 c=i np t=%HH
+2 C w w m=0,5,0,0 g=cc f=Gobold_long s=100 c=i np t=%mm
+# Delirium
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w g=cc f=DeliriumNeon s=120 c=i t=%hhmm
+# Delirium Dual
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 L w w g=cc lg=c-
+3 C w w g=cc f=Delirium s=120 c=i t=%HH
+3 C w w g=cc f=DeliriumNeon s=120 c=i t=%mm
+# Skewrom
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 L w w g=cc lg=c-
+3 C w w g=cc f=Skewrom s=120 c=i t=%HH
+3 C w w g=cc f=Skewrom s=120 c=i t=%mm
+# Skewrom 2
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w g=cc f=Skewrom s=120 c=i t=%hhmm
+# Taller
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w g=cc f=Taller s=120 c=i t=%hhmm
+# Taller 2
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w g=cc f=Taller s=120 c=i t=%hh:mm
+# Taller 3
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 L w w g=cc lg=c-
+3 C w w g=cc f=PXtall s=120 c=i t=%HH
+3 C w w g=cc f=PXtall s=120 c=i t=%mm
+# Modak
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w m=0,5,0,0 g=cc f=Modak s=40 c=i t=%hh:mm
+# Galada
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w m=0,5,0,0 g=cc f=Galada s=40 c=i t=%hh:mm
+# COS 1
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w m=0,5,0,0 g=cc f=Digit4 s=40 c=i t=%hh:mm
+# COS 2
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w m=0,5,0,0 g=cc f=Digit8 s=40 c=i t=%hh:mm
+# Neu
+0 L m w p=24,16,0,0 g=l- v id=clock_frame
+1 C w w m=0,0,0,-15 a=0.8 f=Neu s=80 c=i t=%HH
+1 C w w f=Neu s=80 c=i t=%mm
+1 C w w m=0,-20,0,0 id=date f=Kenyen s=13 c=i up t=%EEEE, dd MMMM
+# Neu2
+0 L m w p=24,16,0,0 g=l- v id=clock_frame
+1 L w w g=-c
+2 C w w id=clock_hour f=Neu s=90 c=i t=%HH
+2 C w w id=clock_minute f=Neu s=90 c=i t=%mm
+1 C w w m=0,-12,0,0 id=date f=Kenyen s=16 c=i up t=%EEEE, dd MMMM
+# Neu3
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w w g=cc
+2 C w w f=Neu s=90 c=i t=%HH
+2 C w w a=0.8 f=Neu s=90 c=i t=%mm
+1 C w w m=0,-12,0,-15 g=cc f=Kenyen s=16 c=i t=%MMMM • dd • yyyy
+# Badeen
+0 L m w g=ct lg=ct v id=clock_frame
+1 L w w g=cc lg=cc
+2 C w w g=cc id=date_text s=17 c=i up t=%EEE, d MMM
+1 C w w m=0,-35,0,0 lg=cc id=hour_text f=Badeen s=100 c=i np t=%HH
+1 C w w m=0,-55,0,-40 lg=cc id=minute_text f=Badeen s=100 c=i np t=%mm
+# Space age
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc s=11 c=i t=%EEE d MMM
+1 C m w g=cc f=spaceage s=50 c=i np t=%HHmm
+# Poly line
+0 L m w g=ct lg=ct v id=clock_frame
+1 C m w g=cc s=11 c=i t=%EEE d MMM
+1 C m w g=cc f=polyline s=50 c=i np t=%HHmm
+# Big clock
+0 L m w g=c- lg=ct v id=clock_frame
+1 C w w g=cc id=date s=13 c=i t=%EEE, d MMMM
+1 C w w m=0,8,0,0 g=cc id=time f=Big-clock6 s=40 c=i np t=%HH:mm
+# Cos
+0 L m w g=lc lg=-c
+1 L w w m=50,0,0,0 g=lc lg=lc v
+2 C w w m=0,0,0,-10 g=lc lg=lc al=l s=70 c=i t=%HH
+2 C w w m=0,-10,0,0 g=lc lg=lc al=l s=70 c=P90 t=%mm
+2 C w w g=lc lg=lc s=20 c=i t=%dd MMMM, yyy
+2 C w w m=0,4,0,0 g=lc lg=lc s=16 c=i t=%EEEE
+# Custom
+0 L m w g=cc lg=cc v
+1 L m w m=20,20,20,20 p=10,10,10,10 g=cc lg=cc v b=rect:s:20
+2 L m w g=cc lg=cc
+3 L 0 90 m=0,0,5,0 wt=1 b=rect:P30:20
+4 L m m m=85,0,0,0 p=0,10,5,10 g=rc v
+5 C w w a=0.7 f=bold s=14 c=i t=%a
+5 C w w f=bold s=25 c=i t=%h:mm
+3 L 0 90 m=5,0,0,0 wt=1 b=rect:P30:20
+4 L m m m=90,0,0,0 p=0,10,5,10 g=rc v
+5 C m w a=0.7 f=bold s=14 c=i t=%EEE
+5 C m w f=bold s=24 c=i t=%dd
+5 C m w f=bold s=12 c=i t=%MMMM
+2 L m w
+3 L m w m=0,10,0,0 g=cc v
+4 L m w m=0,0,0,5 lg=-c
+5 F m 40 g=-c
+6 B m 40 id=volume_progressbar
+6 R m m p=10,0,10,0 g=-c lg=-c
+7 C w w g=l- lg=l- al=l f=bold s=14 c=i t=Ses
+7 C w w g=r- lg=r- al=r id=volume_level f=bold s=14 c=i t=@ses
+4 L m w m=0,5,0,0 lg=-c
+5 F m 40 g=-c
+6 B m 40 id=battery_progressbar
+6 R m m p=10,0,10,0 g=-c lg=-c
+7 C w w g=l- lg=l- al=l id=battery_status f=bold s=14 c=i t=Pil durumu
+7 C w w g=r- lg=r- al=r id=battery_level f=bold s=14 c=i t=@pil
+# Custom 1
+0 L m w m=20,0,20,0 g=c- lg=cc
+1 L m w g=cc lg=cc v
+2 C w w m=0,0,0,-10 g=cc f=bold s=70 c=i t=%HH
+2 C m w m=0,-10,0,0 g=c- lg=c- f=bold s=70 c=i t=%mm
+2 C m w m=0,-20,0,0 g=c- lg=c- s=40 c=P80 up t=%EEE
+2 C w w s=12 c=i up t=%MMMM
+2 C w w s=12 c=i up t=%dd - yyy
+# Custom 2
+0 L m 220 m=16,10,16,10 g=-c lg=cc v
+1 L m w g=cc lg=c-
+2 L 90 90 m=0,0,5,0 p=10,10,10,10 g=c- v b=rect:P60:16
+3 C w w al=l s=40 c=i t=%dd
+3 C w w al=l f=dot57 s=12 c=i t=%EEEE
+2 L 0 90 m=5,0,0,0 p=10,10,10,10 g=lc v wt=1 b=rect:i:16
+3 R m m g=l-
+4 C m w lg=-t al=t f=dot57 s=35 c=k t=%HH.mm
+4 C m w lg=-b al=b f=dot57 s=18 c=k t=%MMMM-yyy
+1 L m 80 m=0,10,0,0 p=10,10,10,10 b=rect:k:16
+2 L 0 w g=lc lg=-c wt=1.2
+3 I 26 26 m=0,0,10,0 lg=-c ic=kilit c=i
+3 L w w lg=-c v
+4 C w w s=11 c=i t=Tekrar hoş geldin!
+4 C w w f=dot57 s=18 c=P90 t=@kullanici
+2 L w w g=rc
+3 I 70 m m=0,0,5,0 wt=1 ic=kisi ic=kisi c=i
+# Custom 3
+0 L m m m=25,0,0,0 g=-c lg=-c
+1 L w m m=0,-20,0,0 g=lc lg=lc v
+2 C w w m=0,0,0,-10 g=lc lg=lc a=0.5 al=l f=bold s=70 c=i t=%HH
+2 C w w m=0,-20,0,0 p=0,0,0,10 g=lc lg=lc al=l f=bold s=70 c=i t=%mm
+2 L w w g=cc lg=cc v r=90
+3 C w w g=lc lg=lc s=25 c=i t=%EEEE
+3 C w w m=0,10,0,0 p=8,2,8,2 g=lc lg=lc b=rect:P90:16 s=10 c=P10 t=%dd MMMM
+# Dual
+0 L m w g=lc lg=lc v
+1 L m w m=13,-10,0,0 lg=c-
+2 C w w f=filled1 s=140 c=i t=%hh
+2 C w w f=hollow1 s=140 c=P90 t=%mm
+1 C m w m=26,-15,0,0 f=hollow1 s=20 c=i up t=%EEEE
+# Fluid
+0 L m w lg=ct
+1 L m w lg=c- v id=clock_view
+2 L w w lg=c- id=clock
+3 C w w p=0,0,0,10 lg=c- id=time_clock f=bold s=50 c=i ls=0.02 t=%kk:mm
+3 C w w p=2,0,0,10 lg=c- id=seconds_clock s=50 c=P60 ls=0.02 t=%ss
+2 L w w lg=cc id=date
+3 C m w lg=c- id=clock_day s=16 c=i t=%EEEE, 
+3 C m w lg=c- id=clock_date f=bold s=16 c=P60 t=%dd MMMM 
+3 C m w lg=c- id=clock_year s=16 c=i t=%yyyy
+# Hyper
+0 L m w g=lc lg=lc v
+1 L m w m=13,-10,0,0 lg=c-
+2 C w w f=filled s=100 c=P60 t=%hh
+2 C w w f=hollow s=100 c=i t=%mm
+1 C m w m=21,-15,0,0 s=18 c=i up t=%EEEE
+# Lottie
+0 R m m
+1 O w 300 id=lottieAnimationView
+1 L m w m=0,65,0,0 lg=ct
+2 C w w p=0,0,4,0 g=r- wt=1 id=clockHour s=108 c=i t=%kk
+2 C w w p=4,0,0,0 wt=1 id=clockMinute s=56 c=i t=%mm
+# Lottie2
+0 R m m
+1 O w 300 id=lottieAnimationView
+1 L m w m=0,75,0,0 lg=ct
+2 C w w p=0,0,4,0 g=r- wt=1 id=clockHour s=108 c=i t=%kk
+2 C w w p=4,0,0,0 wt=1 id=clockMinute s=56 c=i t=%mm
+# Minimal
+0 L m w g=cc v
+1 C w w m=0,20,0,0 id=curvedText1 f=BebasNeue_Bold s=35 c=#ff39eaff t=%EEEE
+1 L w w m=0,20,0,0
+2 C w w id=ofText f=BebasNeue_Bold s=35 c=#56c1ffff t= 
+2 C w w id=monthNameText f=BebasNeue_Bold s=35 c=#56c1ffff t=%MMMM
+1 C w w m=0,20,0,0 id=curvedText3 f=BebasNeue_Bold s=35 c=#ffd700ff t=%dd, yyyy
+1 C w w m=0,20,0,0 id=curvedText4_12hour f=BebasNeue_Bold s=40 c=i t=%h:mm a
+# Minimal2
+0 L m 200 g=cc v
+1 L w w m=-35,0,0,0 g=cc v
+2 C w w f=Futurist-Fixed-width-Bold s=30 c=i t=%MMMM
+2 C w w f=Futurist-Fixed-width-Bold s=12 c=i t=%dd, yyyy
+1 V 18 6 m=0,2,3,0 r=180 b=rect:i:0
+1 L w w m=35,40,0,0 g=cc v
+2 C w w f=Futurist-Fixed-width-Bold s=30 c=i t=%EEEE
+2 C w w f=Futurist-Fixed-width-Bold s=12 c=i t=%H:mm
+1 V 18 6 m=24,2,0,0 r=180 b=rect:i:0
+# Minimal3
+0 R m 140 m=0,30,0,0 g=c-
+1 V 10 10 m=0,0,5,0 id=timeCircle1 b=rect:#ff004dff:999 c=#ff004dff
+1 C w w m=5,0,0,0 to=timeCircle1 id=timeTextView f=steelfish-rounded-bd s=30 c=i t=%h:mm a
+1 V 10 10 m=0,5,5,0 bl=timeTextView id=timeCircle2 b=rect:#f8de22ff:999 c=#f8de22ff
+1 C w w m=5,5,0,0 bl=timeTextView to=timeCircle2 id=dayTextView f=steelfish-rounded-bd s=30 c=i t=%EEEE
+1 V 10 10 m=0,5,5,0 bl=dayTextView id=timeCircle3 b=rect:#00ad7cff:999 c=#00ad7cff
+1 C w w m=5,5,0,0 bl=dayTextView to=timeCircle3 id=dateTextView f=steelfish-rounded-bd s=30 c=i t=%MMM.dd
+# Rothefigh
+0 L m w g=ct lg=ct v id=clock_frame
+1 L m w lg=c- v
+2 C m w g=cc f=bold s=15 c=i t=%dd MMM yyyy
+2 C m w m=0,5,0,0 g=cc f=Rothefigh s=120 c=i t=%hhmm
+# Sidebar
+0 R m w g=lc lg=lc
+1 L w w m=20,40,0,0 v id=timeSection
+2 V 8 70 b=rect:#a2ecbbff:0
+2 V 8 70 b=rect:#89d8f6ff:0
+2 V 8 70 b=rect:#f68989ff:0
+1 L w w m=30,40,0,0 v id=timeTextSection
+2 C w w m=5,0,0,-20 id=timeLabel f=Future s=12 c=i t=Saat
+2 C w w m=0,30,0,20 id=timeValue f=Futurist-Fixed-width-Bold s=25 c=i t=%HH:mm
+1 L w w m=30,110,0,0 v id=calendarSection
+2 C w w m=5,0,0,-20 id=calendarLabel f=Future s=12 c=i t=Takvim
+2 C w w m=0,30,0,20 id=calendarValue f=Futurist-Fixed-width-Bold s=25 c=i up t=%dd MMMM
+1 L w w m=30,180,0,0 v id=todaySection
+2 C w w m=5,0,0,-20 id=todayLabel f=Future s=12 c=i t=Bugün
+2 C w w m=0,30,0,20 id=todayValue f=Futurist-Fixed-width-Bold s=25 c=i up t=%EEEE
+# HyperOS art2
+0 L m w g=ct lg=ct v
+1 C w w m=0,0,0,-34 lg=c- f=Digit4 s=120 c=i np t=%HH
+1 C w w m=0,-22,0,0 lg=c- f=Digit4 s=120 c=P70 np a=0.8 t=%mm
+1 C w w m=0,4,0,0 lg=c- f=general_sans s=14 c=i np t=%EEEE, d MMMM
+# HyperOS art4
+0 L m w g=ct lg=ct
+1 F w w
+2 C w w m=0,0,0,0 f=Heathergreen s=110 c=i np t=%HH
+2 C w w m=64,52,0,0 f=Heathergreen s=110 c=T70 np a=0.85 t=%mm
+1 L w w m=12,20,0,0 v
+2 C w w f=general_sans s=44 c=P80 np t=%dd
+2 C w w f=general_sans s=15 c=i np t=%MMMM
+2 C w w f=general_sans s=15 c=i np t=%EEEE
+# HyperOS duo
+0 L m w g=ct lg=ct v
+1 L w w lg=c-
+2 F 120 120 b=rect:P85:34
+3 C w w lg=cc f=general_sans s=76 c=P20 np t=%HH
+2 F 120 120 m=10,0,0,0 b=rect:P30:60
+3 C w w lg=cc f=general_sans s=76 c=P90 np t=%mm
+1 C w w m=0,12,0,0 lg=c- f=general_sans s=16 c=i np t=%EEEE, d MMMM
+# HyperOS tall
+0 L m w g=ct lg=ct v
+1 C w w lg=c- f=general_sans s=14 c=i np t=%EEE, d MMM
+1 L w w lg=c-
+2 C w w f=Longest s=190 c=i np t=%HH
+2 C w w m=10,0,0,0 f=Longest s=190 c=P70 np t=%mm
+# HyperOS tall2
+0 L m w g=ct lg=ct
+1 C w w f=Neumatic s=170 c=i np t=%HH
+1 L w w m=8,0,8,0 g=cc lg=-c v
+2 C w w lg=c- f=general_sans s=13 c=P80 np up t=%EEE
+2 V 2 60 m=0,8,0,8 lg=c- b=rect:P80:1
+2 C w w lg=c- f=general_sans s=22 c=P80 np t=%dd
+1 C w w f=Neumatic s=170 c=i np t=%mm
+# HyperOS tall3
+0 L m w g=lt lg=lt v
+1 L w w
+2 C w w f=PXtall s=150 c=i np t=%HH
+2 C w w m=8,0,0,0 f=PXtall s=150 c=i np a=0.5 t=%mm
+1 C w w m=4,4,0,0 f=general_sans s=16 c=P80 np t=%EEEE
+1 C w w m=4,0,0,0 f=general_sans s=16 c=i np t=%d MMMM yyyy
+# HyperOS stack
+0 L m w g=ct lg=ct
+1 L w w v
+2 C w w m=0,0,0,-16 f=Gobold s=100 c=i np t=%HH
+2 C w w m=0,-10,0,0 f=Gobold s=100 c=P70 np t=%mm
+1 L w w m=14,0,0,12 lg=-b v
+2 C w w f=Gobold s=30 c=T80 np up t=%EEE
+2 C w w f=Gobold s=30 c=i np t=%dd
+2 C w w f=Gobold s=30 c=i np up t=%MMM
+# Graffiti art
+0 L m w g=ct lg=ct v
+1 L w w lg=c-
+2 C w w r=-6 f=hollow s=120 c=i np t=%HH
+2 C w w m=-6,10,0,0 r=5 f=filled1 s=120 c=P70 np t=%mm
+1 C w w m=0,-14,0,0 lg=c- r=-4 f=astthillabeltaden s=46 c=T80 np t=%EEEE
+# Graffiti stack
+0 L m w g=ct lg=ct v
+1 C w w m=0,0,60,-24 lg=c- r=-5 f=Hollow s=100 c=i np t=%HH
+1 C w w m=60,-18,0,0 lg=c- r=4 f=hollow1 s=110 c=P75 np t=%mm
+1 C w w m=0,-4,0,0 lg=c- f=astthillabeltaden s=30 c=T80 np t=%d MMMM, EEEE
+# Graffiti compact
+0 L m w g=ct lg=ct v
+1 F w w lg=c-
+2 C w w m=8,6,0,0 f=Delirium s=110 c=T60 np a=0.7 t=%HH:mm
+2 C w w f=filled1 s=110 c=i np t=%HH:mm
+1 C w w lg=c- r=-3 f=cattyabrown s=34 c=P80 np t=%EEEE, d MMMM
