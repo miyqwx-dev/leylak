@@ -44,14 +44,13 @@ The new parts of Leylak (lock screen, home screen and settings) are in English a
 | ![Home screen](docs/home.jpg) | ![Lock screen](docs/lock.jpg) |
 | ![App drawer](docs/drawer.jpg) | ![Quick settings](docs/quick-settings.jpg) |
 | ![Folders](docs/folders.jpg) | ![Apps in the settings](docs/apps.jpg) |
+| ![Files](docs/files.jpg) | ![Leylak Installer](docs/installer.jpg) |
 
 ## Install
 
 You need a console that can run homebrew.
 
 ### With the installer
-
-<p align="center"><img src="docs/installer.jpg" alt="Leylak Installer" width="640"></p>
 
 1. Download [Leylak-Installer.nro](../../releases/download/installer/Leylak-Installer.nro) and put it in `/switch/` on your SD card.
 2. Open it from your homebrew menu and press **A**.

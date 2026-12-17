@@ -26,6 +26,7 @@ const std::string BACKUP_NEW = DIR + "/hbmenu.backup.new";
 const std::string OTHER_BACKUP = "sdmc:/switch/hbmenu.nro";
 
 std::string g_url = "https://github.com/miyqwx-dev/leylak/releases/latest/download/Leylak.nro";
+std::string g_latest = "https://github.com/miyqwx-dev/leylak/releases/latest";
 
 struct File {
     FILE* f;
@@ -47,13 +48,6 @@ auto Remove(const std::string& path) -> bool {
 
 void Commit() {
     fsdevCommitDevice("sdmc");
-}
-
-// "1.0.10" is newer than "1.0.9".
-auto Number(const std::string& version) -> u32 {
-    unsigned a{}, b{}, c{};
-    std::sscanf(version.c_str(), "%u.%u.%u", &a, &b, &c);
-    return a << 20 | std::min(b, 1023u) << 10 | std::min(c, 1023u);
 }
 
 auto Same(const std::string& a, const std::string& b) -> bool {
@@ -145,11 +139,8 @@ auto Download(Job& job) -> bool {
     }
     Commit();
     const auto got = ok ? Read(PART) : Nro{};
-    const auto have = Read(LEYLAK);
-    ok = got.ok && got.name == "Leylak";
-    if (ok && !(have.ok && have.name == "Leylak" && Number(have.version) > Number(got.version))) {
-        ok = Remove(LEYLAK) && !std::rename(PART.c_str(), LEYLAK.c_str());
-    }
+    // the release always wins: builds from before 1.0.0 have higher numbers.
+    ok = got.ok && got.name == "Leylak" && Remove(LEYLAK) && !std::rename(PART.c_str(), LEYLAK.c_str());
     Remove(PART);
     Commit();
     return ok;
@@ -203,6 +194,31 @@ auto Look() -> State {
     return s;
 }
 
+// the page of the newest release leads to .../releases/tag/v1.0.0.
+auto Latest(const std::atomic<bool>& stop) -> std::string {
+    const auto c = curl_easy_init();
+    if (!c) return {};
+    curl_easy_setopt(c, CURLOPT_URL, g_latest.c_str());
+    curl_easy_setopt(c, CURLOPT_USERAGENT, "Leylak-Installer/1.0.0");
+    curl_easy_setopt(c, CURLOPT_NOBODY, 1L);
+#ifndef TEST
+    curl_easy_setopt(c, CURLOPT_PROTOCOLS, static_cast<long>(CURLPROTO_HTTPS));
+#endif
+    curl_easy_setopt(c, CURLOPT_CONNECTTIMEOUT, 8L);
+    curl_easy_setopt(c, CURLOPT_TIMEOUT, 12L);
+    curl_easy_setopt(c, CURLOPT_NOPROGRESS, 0L);
+    curl_easy_setopt(c, CURLOPT_XFERINFOFUNCTION, +[](void* stop, curl_off_t, curl_off_t, curl_off_t, curl_off_t) -> int { return *static_cast<const std::atomic<bool>*>(stop); });
+    curl_easy_setopt(c, CURLOPT_XFERINFODATA, &stop);
+    std::string version;
+    const char* to{};
+    if (curl_easy_perform(c) == CURLE_OK && curl_easy_getinfo(c, CURLINFO_REDIRECT_URL, &to) == CURLE_OK && to) {
+        const std::string url{to}, tag{"/releases/tag/v"};
+        if (const auto at = url.find(tag); at != std::string::npos) version = url.substr(at + tag.size());
+    }
+    curl_easy_cleanup(c);
+    return version;
+}
+
 void Install(Job& job) {
     mkdir("sdmc:/switch", 0777);
     mkdir(DIR.c_str(), 0777);
@@ -247,7 +263,7 @@ void Restore(Job& job) {
 }
 
 #ifdef TEST
-void SetUrl(const std::string& url) { g_url = url; }
+void SetUrl(const std::string& url) { g_url = url; g_latest = url.substr(0, url.rfind('/')) + "/latest"; }
 #endif
 
 } // namespace core

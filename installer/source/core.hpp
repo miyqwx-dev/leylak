@@ -38,6 +38,9 @@ struct Job {
 auto Read(const std::string& path) -> Nro;
 auto Look() -> State;
 
+// the version of the newest release, like "1.0.0". empty when it could not be found out.
+auto Latest(const std::atomic<bool>& stop) -> std::string;
+
 // these take a while and run in a thread.
 void Install(Job& job);
 void Restore(Job& job);

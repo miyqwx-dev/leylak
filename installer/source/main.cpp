@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cmath>
 #include <cstring>
 #include <functional>
@@ -376,6 +377,11 @@ int main(int, char**) {
     float idle{};
 #endif
 
+    // asks once for the newest version, to know if there is something to update.
+    std::string latest;
+    std::atomic<bool> asked{}, stop{};
+    std::thread asker([&] { latest = core::Latest(stop); asked = true; });
+
     float now{};
     const auto start = [&](bool install) {
         if (job.running || (!install && !state.backup.ok)) return;
@@ -397,10 +403,16 @@ int main(int, char**) {
         SDL_Event event;
         while (SDL_PollEvent(&event)) {}
         padUpdate(&pad);
+#ifdef TEST
+        // one short press, as the console would give it.
+        static u64 press{};
+        pad.buttons_cur |= press;
+        press = 0;
+#endif
         u64 down = padGetButtonsDown(&pad);
         constexpr u64 WAYS = HidNpadButton_AnyUp | HidNpadButton_AnyDown | HidNpadButton_AnyLeft | HidNpadButton_AnyRight;
         padRepeaterUpdate(&repeater, padGetButtons(&pad) & WAYS);
-        down = (down & ~WAYS) | padRepeaterGetButtons(&repeater);
+        down |= padRepeaterGetButtons(&repeater); // only what is held: the first press is not in it
         HidTouchScreenState touch{};
         hidGetTouchScreenStates(&touch, 1);
         static float tx{}, ty{};
@@ -416,15 +428,15 @@ int main(int, char**) {
             if (s.what[0] == '=') s.what.erase(0, 1);
             steps.erase(steps.begin());
             idle = 0;
-            if (s.what == "A") down |= HidNpadButton_A;
-            else if (s.what == "X") down |= HidNpadButton_X;
-            else if (s.what == "minus") down |= HidNpadButton_Minus;
-            else if (s.what == "B") down |= HidNpadButton_B;
-            else if (s.what == "up") down |= HidNpadButton_Up;
-            else if (s.what == "down") down |= HidNpadButton_Down;
-            else if (s.what == "left") down |= HidNpadButton_Left;
-            else if (s.what == "right") down |= HidNpadButton_Right;
-            else if (s.what == "plus") down |= HidNpadButton_Plus;
+            if (s.what == "A") press = HidNpadButton_A;
+            else if (s.what == "X") press = HidNpadButton_X;
+            else if (s.what == "minus") press = HidNpadButton_Minus;
+            else if (s.what == "B") press = HidNpadButton_B;
+            else if (s.what == "up") press = HidNpadButton_Up;
+            else if (s.what == "down") press = HidNpadButton_Down;
+            else if (s.what == "left") press = HidNpadButton_Left;
+            else if (s.what == "right") press = HidNpadButton_Right;
+            else if (s.what == "plus") press = HidNpadButton_Plus;
             else if (s.what == "tap") tap = true, tx = s.x, ty = s.y;
             else shot = s.what;
         }
@@ -444,7 +456,11 @@ int main(int, char**) {
         }
 
         const bool busy = job.running;
-        const Button first{560, 452, 640, 68}, second{560, 536, 640, 68}, tongue{560, 650, 400, 48}, exit{980, 650, 220, 48};
+        // an update is only offered when the release is another one than what is here.
+        const bool known = asked && !latest.empty();
+        const bool update = known && state.active && (state.menu.version != latest || (state.leylak.ok && state.leylak.version != latest));
+        const bool can_install = !state.active || update;
+        const Button first{560, 452, 640, 68}, second{560, can_install ? 536.f : 452.f, 640, 68}, tongue{560, 650, 400, 48}, exit{980, 650, 220, 48};
         const auto on = [&](const Button& b) { return tx >= b.x && tx < b.x + b.w && ty >= b.y && ty < b.y + b.h; };
         const auto hit = [&](const Button& b) { return tap && on(b); };
         const auto held = [&](const Button& b) { return touch.count && !picker.open && on(b); };
@@ -459,7 +475,7 @@ int main(int, char**) {
             if (choose || (down & (HidNpadButton_B | HidNpadButton_Minus)) || hit(Picker::BACK_TO) || (tap && !on(Picker::SHEET))) picker.open = false;
             else if (down & HidNpadButton_Plus) quit = true;
         } else if (!busy) {
-            if ((down & HidNpadButton_A) || hit(first)) start(true);
+            if (can_install && ((down & HidNpadButton_A) || hit(first))) start(true);
             else if (((down & HidNpadButton_X) || hit(second)) && state.backup.ok) start(false);
             else if ((down & HidNpadButton_Minus) || hit(tongue)) picker.Open();
             else if ((down & HidNpadButton_Plus) || hit(exit)) quit = true;
@@ -501,7 +517,7 @@ int main(int, char**) {
             line = T(lang::RestoredInfo);
         } else if (state.active) {
             title = T(lang::Active);
-            line = T(lang::ActiveInfo);
+            line = update ? T(lang::ActiveInfo) : known ? T(lang::UpToDate) : "";
         } else {
             title = T(lang::Start);
             line = T(lang::StartInfo);
@@ -523,7 +539,7 @@ int main(int, char**) {
             Round(560, 474, 24 + 616 * std::clamp<float>(job.progress, 0, 1), 24, 12, PRIMARY);
             Text(T(lang::DoNotTurnOff), 560, 536, 21, 450, SOFT);
         } else {
-            Pill(first, "A", state.active ? T(lang::Update) : T(lang::MakeDefault), PRIMARY, ON_PRIMARY, held(first));
+            if (can_install) Pill(first, "A", state.active ? T(lang::Update) : T(lang::MakeDefault), PRIMARY, ON_PRIMARY, held(first));
             if (state.backup.ok) Pill(second, "X", std::string{T(lang::GoBack)} + " " + Name(state.backup), SECOND, INK, held(second));
             Pill(tongue, "−", "Language", CARD, INK, held(tongue));
             Text(lang::LANGUAGES[g_language].name, tongue.x + tongue.w - 24, tongue.y + 31, 21, 450, SOFT, Align::Right);
@@ -545,6 +561,8 @@ int main(int, char**) {
     if (auto f = std::fopen("sdmc:/config/rec/inst.end", "w")) std::fclose(f);
 #endif
     if (worker.joinable()) worker.join();
+    stop = true;
+    asker.join();
     for (const auto face : g_system) FT_Done_Face(face);
     FT_Done_Face(g_face);
     FT_Done_FreeType(g_ft);
