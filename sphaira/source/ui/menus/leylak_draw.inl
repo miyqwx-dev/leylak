@@ -873,7 +873,8 @@ void Launcher::DrawSettings() {
             nvgStrokeColor(m_vg,theme::Tone(item.hue,30,24));nvgStrokeWidth(m_vg,1.7f);nvgStroke(m_vg);
         }else Glyph(item.glyph, b.x + 32, y, 28, theme::Tone(item.hue, 30, c.night ? 22 : 30));
         Text(b.x + 70, y - 11, 24, on ? c.on_second_box : c.ink, item.title, middle, b.w - 88);
-        Text(b.x + 70, y + 15, SMALL, c.soft, item.info, middle, b.w - 88);
+        if (i == CATEGORY_COUNT - 1 && m_update == UpdateState::Available) Text(b.x + 70, y + 15, SMALL, c.primary, "Yeni sürüm: " + m_update_version, middle, b.w - 88);
+        else Text(b.x + 70, y + 15, SMALL, c.soft, item.info, middle, b.w - 88);
     }
     if (!m_in_pane && on_top) Ring(CategoryBox(m_category));
     }
@@ -1132,6 +1133,7 @@ void Launcher::DrawSettings() {
         switch (row.type) {
             case RowType::Button:
                 Text(b.x + 24, y, 24, c.primary, row.title);
+                if (!row.value.empty()) Text(b.x + b.w - 24, y, 21, c.soft, row.value, right);
                 break;
             case RowType::Switch: {
                 Text(b.x + 24, row.value.empty() ? y : y - 13, 24, c.ink, row.title);

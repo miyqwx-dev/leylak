@@ -1101,7 +1101,7 @@ void App::SetReplaceHbmenuEnable(bool enable) {
             // check we have already replaced hbmenu with sphaira
             NacpStruct hbmenu_nacp{};
             if (R_SUCCEEDED(nro_get_nacp("/hbmenu.nro", hbmenu_nacp))) {
-                if (std::strcmp(NacpLanguageEntries(hbmenu_nacp)[0].name, "sphaira")) {
+                if (std::strcmp(NacpLanguageEntries(hbmenu_nacp)[0].name, "Leylak")) {
                     return;
                 }
             }
@@ -1132,20 +1132,20 @@ void App::SetReplaceHbmenuEnable(bool enable) {
                     // a copy means that it opens the file handle, if successfull, then
                     // the full read/write will succeed.
                     NacpStruct sphaira_nacp;
-                    fs::FsPath sphaira_path = "/switch/sphaira/sphaira.nro";
+                    fs::FsPath sphaira_path = "/switch/Leylak/Leylak.nro";
                     Result rc;
 
                     // first, try and backup sphaira, its not super important if this fails.
                     rc = nro_get_nacp(sphaira_path, sphaira_nacp);
-                    if (R_FAILED(rc) || std::strcmp(NacpLanguageEntries(sphaira_nacp)[0].name, "sphaira")) {
-                        sphaira_path = "/switch/sphaira.nro";
+                    if (R_FAILED(rc) || std::strcmp(NacpLanguageEntries(sphaira_nacp)[0].name, "Leylak")) {
+                        sphaira_path = "/switch/Leylak.nro";
                         rc = nro_get_nacp(sphaira_path, sphaira_nacp);
                     }
 
                     // only copy between builds for this console, an sd card can be shared.
                     const auto hbmenu_native = nro_is_native("/hbmenu.nro");
 
-                    if (R_SUCCEEDED(rc) && !std::strcmp(NacpLanguageEntries(sphaira_nacp)[0].name, "sphaira")) {
+                    if (R_SUCCEEDED(rc) && !std::strcmp(NacpLanguageEntries(sphaira_nacp)[0].name, "Leylak")) {
                         if (hbmenu_native && IsVersionNewer(sphaira_nacp.display_version, hbmenu_nacp.display_version) && nro_is_native(sphaira_path)) {
                             if (R_FAILED(rc = g_app->m_fs->copy_entire_file(sphaira_path, "/hbmenu.nro"))) {
                                 log_write("failed to copy entire file: %s 0x%X module: %u desc: %u\n", sphaira_path.s, rc, R_MODULE(rc), R_DESCRIPTION(rc));
@@ -1155,9 +1155,9 @@ void App::SetReplaceHbmenuEnable(bool enable) {
                         }
                     } else {
                         // sphaira doesn't yet exist, create a new file.
-                        sphaira_path = "/switch/sphaira/sphaira.nro";
+                        sphaira_path = "/switch/Leylak/Leylak.nro";
                         if (hbmenu_native) {
-                            g_app->m_fs->CreateDirectoryRecursively("/switch/sphaira/");
+                            g_app->m_fs->CreateDirectoryRecursively("/switch/Leylak/");
                             g_app->m_fs->copy_entire_file(sphaira_path, "/hbmenu.nro");
                         }
                     }
@@ -3501,7 +3501,7 @@ App::~App() {
 
                 // todo: don't read whole nacp, only the name.
                 // todo: keep file open and use that as part of the file copy.
-                if (R_SUCCEEDED(rc = nro_get_nacp("/hbmenu.nro", hbmenu_nacp)) && std::strcmp(NacpLanguageEntries(hbmenu_nacp)[0].name, "sphaira")) {
+                if (R_SUCCEEDED(rc = nro_get_nacp("/hbmenu.nro", hbmenu_nacp)) && std::strcmp(NacpLanguageEntries(hbmenu_nacp)[0].name, "Leylak")) {
                     log_write("backing up hbmenu.nro\n");
                     if (R_FAILED(rc = m_fs->copy_entire_file("/switch/hbmenu.nro", "/hbmenu.nro"))) {
                         log_write("failed to backup  hbmenu.nro\n");
@@ -3521,18 +3521,18 @@ App::~App() {
                 Result rc;
 
                 // ensure that are still sphaira
-                if (R_SUCCEEDED(rc = nro_get_nacp("/hbmenu.nro", hbmenu_nacp)) && !std::strcmp(NacpLanguageEntries(hbmenu_nacp)[0].name, "sphaira")) {
+                if (R_SUCCEEDED(rc = nro_get_nacp("/hbmenu.nro", hbmenu_nacp)) && !std::strcmp(NacpLanguageEntries(hbmenu_nacp)[0].name, "Leylak")) {
                     NacpStruct sphaira_nacp;
-                    fs::FsPath sphaira_path = "/switch/sphaira/sphaira.nro";
+                    fs::FsPath sphaira_path = "/switch/Leylak/Leylak.nro";
 
                     rc = nro_get_nacp(sphaira_path, sphaira_nacp);
-                    if (R_FAILED(rc) || std::strcmp(NacpLanguageEntries(sphaira_nacp)[0].name, "sphaira")) {
-                        sphaira_path = "/switch/sphaira.nro";
+                    if (R_FAILED(rc) || std::strcmp(NacpLanguageEntries(sphaira_nacp)[0].name, "Leylak")) {
+                        sphaira_path = "/switch/Leylak.nro";
                         rc = nro_get_nacp(sphaira_path, sphaira_nacp);
                     }
 
                     // found sphaira, now lets get compare version
-                    if (R_SUCCEEDED(rc) && !std::strcmp(NacpLanguageEntries(sphaira_nacp)[0].name, "sphaira") && nro_is_native(sphaira_path)) {
+                    if (R_SUCCEEDED(rc) && !std::strcmp(NacpLanguageEntries(sphaira_nacp)[0].name, "Leylak") && nro_is_native(sphaira_path)) {
                         if (IsVersionNewer(hbmenu_nacp.display_version, sphaira_nacp.display_version)) {
                             if (R_FAILED(rc = m_fs->copy_entire_file(GetExePath(), sphaira_path))) {
                                 log_write("failed to copy entire file: %s 0x%X module: %u desc: %u\n", sphaira_path.s, rc, R_MODULE(rc), R_DESCRIPTION(rc));

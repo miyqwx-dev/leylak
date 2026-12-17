@@ -8,7 +8,7 @@
 <p align="center"><b>A Material 3 home for your homebrew.</b><br>A homebrew menu for Nintendo Switch, with the look and feel of a Pixel.</p>
 
 <p align="center">
-  <a href="../../releases/latest/download/Leylak-teaser.mp4"><img src="docs/teaser.jpg" alt="Watch the teaser" width="760"></a>
+  <a href="../../releases/download/v1.0.0/Leylak-teaser.mp4"><img src="docs/teaser.jpg" alt="Watch the teaser" width="760"></a>
 </p>
 
 > **Built on [Sphaira](https://github.com/NaGaa95/sphaira)** by ITotalJustice and contributors. Leylak is a fork of it.
@@ -49,13 +49,23 @@ The new parts of Leylak (lock screen, home screen and settings) are in English a
 
 You need a console that can run homebrew.
 
-1. Download `Leylak.zip` from the [latest release](../../releases/latest).
-2. Extract it to the root of your SD card, so that you have `/switch/Leylak/Leylak.nro`.
-3. Open Leylak from the homebrew menu.
+### With the installer
 
-For all features, start the homebrew menu over a game (hold R while it opens) and not from the album: applets get less memory.
+<p align="center"><img src="docs/installer.jpg" alt="Leylak Installer" width="640"></p>
 
-To use Leylak as your homebrew menu, make a backup of `/hbmenu.nro` first and put `Leylak.nro` in its place, with that name.
+1. Download [Leylak-Installer.nro](../../releases/download/installer/Leylak-Installer.nro) and put it in `/switch/` on your SD card.
+2. Open it from your homebrew menu and press **A**.
+
+It gets the newest Leylak and makes it your default menu. Your old menu is kept, and **X** brings it back.
+
+### By hand
+
+Put [Leylak.nro](../../releases/latest/download/Leylak.nro) in `/switch/Leylak/` and open it like any other app. Nothing is replaced.
+
+### Good to know
+
+- For all features, start the homebrew menu over a game (hold R while it opens) and not from the album: applets get less memory.
+- Leylak looks for a new version when it starts, and only tells you about it. Nothing is downloaded until you choose **Update** in Settings > About device. You can also turn the check off there.
 
 ## Controls
 
@@ -87,6 +97,8 @@ cmake --build --preset Lite
 ```
 
 The result is `build/Lite/sphaira.nro`. Copy it as `Leylak.nro`.
+
+The installer is in `installer/` and needs `switch-sdl2`, `switch-freetype` and `switch-curl`. Build it with `make`.
 
 ## Credits
 

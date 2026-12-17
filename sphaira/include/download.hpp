@@ -25,6 +25,10 @@ enum {
     // sets CURLOPT_NOBODY.
     Flag_NoBody = 1 << 1,
 
+    // the certificate of the server has to be right, and only https is used.
+    // for what is going to run on the console.
+    Flag_Verify = 1 << 30,
+
     // clears CURLOPT_FAILONERROR, so an error response's body is delivered and a
     // server that explains itself can be quoted back. note the transfer then
     // counts as a success: the caller has to check result.code itself.

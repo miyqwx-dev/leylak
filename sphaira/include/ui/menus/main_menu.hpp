@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ui/widget.hpp"
+#include "ui/progress_box.hpp"
 #include "ui/menus/menu_base.hpp"
 #include "fs.hpp"
 #include <span>
@@ -44,6 +45,9 @@ struct MiscMenuEntry {
 };
 
 auto GetMenuMenuEntries() -> std::span<const MiscMenuEntry>;
+
+// puts another version of Leylak in the place of every copy on the sd card.
+auto InstallUpdate(ProgressBox* pbox, const std::string& url, const std::string& version) -> Result;
 
 // this holds 2 menus and allows for switching between them
 struct MainMenu final : Widget {

@@ -302,6 +302,12 @@ private:
     void OpenSettings(int category);
     void Unlock();
     void Say(const std::string& text);
+
+    // looks for a new version. it only tells that there is one: nothing is
+    // downloaded until the user asks for it.
+    void CheckUpdate(bool asked);
+    void ParseUpdate(std::span<const u8> json);
+    void InstallUpdate();
     void Preview();
     void PreviewLock();
     void SetPage(int page);
@@ -421,6 +427,14 @@ private:
     option::OptionLong m_face{SECTION, "ley_face", 0};
     option::OptionLong m_face_colour{SECTION, "ley_clock_colour", 0};
     option::OptionString m_last_app{SECTION, "ley_last", ""};
+
+    enum class UpdateState { None, Checking, Latest, Available, Failed };
+    UpdateState m_update{};
+    std::string m_update_version{}, m_update_url{};
+    bool m_update_started{}, m_update_tell{};
+    option::OptionLong m_update_auto{SECTION, "ley_update", 1};
+    // the version that was told about. it is told once.
+    option::OptionString m_update_told{SECTION, "ley_update_told", ""};
 
     // where each homebrew is in the list of the menu.
     std::unordered_map<std::string, u32> m_index{};

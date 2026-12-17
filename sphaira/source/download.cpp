@@ -607,8 +607,13 @@ auto EncodeUrl(const std::string& url) -> std::string {
 void SetCommonCurlOptions(CURL* curl, const Api& e) {
     CURL_EASY_SETOPT_LOG(curl, CURLOPT_USERAGENT, USER_AGENT);
     CURL_EASY_SETOPT_LOG(curl, CURLOPT_FOLLOWLOCATION, 1L);
-    CURL_EASY_SETOPT_LOG(curl, CURLOPT_SSL_VERIFYPEER, 0L);
-    CURL_EASY_SETOPT_LOG(curl, CURLOPT_SSL_VERIFYHOST, 0L);
+    const bool verify = e.GetFlags() & Flag_Verify;
+    CURL_EASY_SETOPT_LOG(curl, CURLOPT_SSL_VERIFYPEER, verify ? 1L : 0L);
+    CURL_EASY_SETOPT_LOG(curl, CURLOPT_SSL_VERIFYHOST, verify ? 2L : 0L);
+    if (verify) {
+        CURL_EASY_SETOPT_LOG(curl, CURLOPT_PROTOCOLS, (long)CURLPROTO_HTTPS);
+        CURL_EASY_SETOPT_LOG(curl, CURLOPT_REDIR_PROTOCOLS, (long)CURLPROTO_HTTPS);
+    }
     CURL_EASY_SETOPT_LOG(curl, CURLOPT_FAILONERROR, (e.GetFlags() & Flag_KeepErrorBody) ? 0L : 1L);
     CURL_EASY_SETOPT_LOG(curl, CURLOPT_NOPROGRESS, 0L);
     CURL_EASY_SETOPT_LOG(curl, CURLOPT_SHARE, g_curl_share);

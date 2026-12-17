@@ -41,7 +41,15 @@ inline auto Words() -> const std::unordered_map<std::string_view, std::string_vi
         {"Hareketler", "Gestures"},
         {"Geri, durum çubuğu", "Back, status bar"},
         {"Cihaz hakkında", "About device"},
-        {"Leylak sürümü", "Leylak version"},
+        {"Sürüm, güncelleme", "Version, updates"},
+        {"Güncellemeleri denetle", "Check for updates"},
+        {"Güncelle", "Update"},
+        {"Denetleniyor…", "Checking…"},
+        {"Güncel", "Up to date"},
+        {"Denetlenemedi", "Could not check"},
+        {"Açılışta denetle", "Check at start"},
+        {"Yalnızca haber verir, kendiliğinden güncellemez", "Only tells you, never updates by itself"},
+        {"Güncellenemedi", "The update did not work"},
         {"Bilgi alınamadı", "Unavailable"},
         {"Dosyalar", "Files"},
         {"Ayarlar", "Settings"},
@@ -310,7 +318,7 @@ inline auto Piece(std::string_view in) -> std::string {
         if (n > 1) return std::string{in.substr(1, n - 1)} + "%" + (n < in.size() ? Piece(in.substr(n)) : "");
     }
 
-    static constexpr std::pair<std::string_view, std::string_view> starts[]{{"Klasör boyutu ", "Folder size "}, {"Yüz: ", "Digits: "}, {"Sürüm ", "Version "}};
+    static constexpr std::pair<std::string_view, std::string_view> starts[]{{"Klasör boyutu ", "Folder size "}, {"Yüz: ", "Digits: "}, {"Sürüm ", "Version "}, {"Yeni sürüm: ", "New version: "}};
     for (const auto& [from, to] : starts) if (in.starts_with(from)) return std::string{to} + std::string{in.substr(from.size())};
     static constexpr std::pair<std::string_view, std::string_view> ends[]{{" sütun", " columns"}, {" öğe", " items"}};
     for (const auto& [from, to] : ends) if (in.ends_with(from)) return std::string{in.substr(0, in.size() - from.size())} + std::string{to};

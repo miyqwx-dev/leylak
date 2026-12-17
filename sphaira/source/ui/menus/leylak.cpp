@@ -7,6 +7,9 @@
 #include "ui/menus/homebrew.hpp"
 #include "ui/menus/media_player.hpp"
 #include "ui/menus/file_picker.hpp"
+#include "ui/menus/main_menu.hpp"
+#include "ui/progress_box.hpp"
+#include "download.hpp"
 #include "ui/nvg_util.hpp"
 
 #include "app.hpp"
@@ -23,6 +26,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <sstream>
+#include <yyjson.h>
 
 namespace sphaira::ui::menu::homebrew {
 using leylak_lang::Tr;
@@ -121,7 +125,7 @@ const Category CATEGORIES[]{
     {"Ana ekran", "Çekmece, ızgara", glyph::HOME, 220},
     {"Dil", "Menü dili", glyph::ABOUT, 30},
     {"Hareketler", "Geri, durum çubuğu", glyph::GESTURE, 285},
-    {"Cihaz hakkında", "Leylak sürümü", glyph::ABOUT, 250},
+    {"Cihaz hakkında", "Sürüm, güncelleme", glyph::ABOUT, 250},
 };
 constexpr int CATEGORY_COUNT = std::size(CATEGORIES);
 
@@ -1918,10 +1922,15 @@ auto Launcher::Rows(int category) -> std::vector<Row> {
                 info("Boş yere uzun bas", "Düzenleme"),
             };
         default: {
+            const bool ready = m_update == UpdateState::Available;
+            auto update = button(ready ? "Güncelle" : "Güncellemeleri denetle", [this, ready] { ready ? InstallUpdate() : CheckUpdate(true); });
+            update.value = ready ? "Leylak " + m_update_version : m_update == UpdateState::Checking ? "Denetleniyor…" : m_update == UpdateState::Latest ? "Güncel" : m_update == UpdateState::Failed ? "Denetlenemedi" : "";
             const auto v = hosversionGet();
             std::snprintf(buf, sizeof(buf), "%u.%u.%u", HOSVER_MAJOR(v), HOSVER_MINOR(v), HOSVER_MICRO(v));
             return {
-                info("Başlatıcı", "Leylak 1.0.0"),
+                info("Başlatıcı", "Leylak " LEYLAK_VERSION),
+                update,
+                toggle("Açılışta denetle", "Yalnızca haber verir, kendiliğinden güncellemez", m_update_auto.Get(), [this] { SetSwitch(m_update_auto, !m_update_auto.Get()); }),
                 info("Geliştiren", "@miyqwx"),
                 info("Altyapı", "Sphaira"),
                 info("Saat tasarımları", "Project Mist"),
@@ -2036,6 +2045,18 @@ void Launcher::Update(Controller* controller, TouchInfo* touch) {
         return !m_locked && m_current.empty() && m_folder.empty() && m_drawer.to <= 0 && m_panel.to <= 0 && !m_edit && !m_carry.active;
     };
     const bool root = is_root();
+
+    // once, when the home screen is there.
+    if (root && !m_update_started) {
+        m_update_started = true;
+        if (m_update_auto.Get()) CheckUpdate(false);
+    }
+    if (root && m_update_tell && m_island.to <= 0) {
+        m_update_tell = false;
+        m_update_told.Set(m_update_version);
+        Say("Yeni sürüm: Leylak " + m_update_version);
+        m_island_end = m_now + 4;
+    }
 
     UpdateTouch(touch);
     if (m_launching || !m_events.empty()) return;
@@ -2854,5 +2875,6 @@ void Launcher::Tap(float x, float y) {
 #include "leylak_look.inl"
 #include "leylak_draw.inl"
 #include "leylak_carry.inl"
+#include "leylak_update.inl"
 
 } // namespace sphaira::ui::menu::homebrew

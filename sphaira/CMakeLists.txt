@@ -48,6 +48,7 @@ if (SWITCH2)
 endif()
 
 set(sphaira_VERSION 1.1.4)
+set(leylak_VERSION 1.0.0)
 
 project(sphaira
     VERSION ${sphaira_VERSION}
@@ -202,6 +203,7 @@ add_executable(sphaira
 
 target_compile_definitions(sphaira PRIVATE
     -DAPP_VERSION="${sphaira_VERSION}"
+    -DLEYLAK_VERSION="${leylak_VERSION}"
     -DAPP_DISPLAY_VERSION="${sphaira_DISPLAY_VERSION}"
     -DCURL_NO_OLDIES=1
     -DDEV_BUILD=$<BOOL:${DEV_BUILD}>
@@ -937,7 +939,7 @@ nx_generate_nacp(
     OUTPUT sphaira.nacp
     NAME "Leylak"
     AUTHOR "miyqwx, TotalJustice"
-    VERSION "1.0.0"
+    VERSION ${leylak_VERSION}
 )
 
 # create nro

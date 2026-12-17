@@ -53,15 +53,19 @@
 namespace sphaira::ui::menu::main {
 namespace {
 
-constexpr const char* GITHUB_URL{"https://api.github.com/repos/NaGaa95/sphaira/releases/latest"};
+constexpr const char* GITHUB_URL{"https://api.github.com/repos/miyqwx-dev/leylak/releases/latest"};
 constexpr fs::FsPath CACHE_PATH{"/switch/sphaira/cache/sphaira_latest.json"};
 
 // paths where sphaira can be installed, used when updating
 constexpr const fs::FsPath SPHAIRA_PATHS[]{
     "/hbmenu.nro",
-    "/switch/sphaira.nro",
-    "/switch/sphaira/sphaira.nro",
+    "/switch/Leylak.nro",
+    "/switch/Leylak/Leylak.nro",
 };
+
+auto IsLeylak(const NacpStruct& nacp) -> bool {
+    return !std::strcmp(NacpLanguageEntries(nacp)[0].name, "Leylak");
+}
 
 auto Trim(std::string_view value) -> std::string_view {
     while (!value.empty() && std::isspace(static_cast<unsigned char>(value.front()))) {
@@ -394,7 +398,7 @@ auto CreateMenuByName(std::string_view name, u32 flags) -> std::unique_ptr<MenuB
     return {};
 }
 
-auto InstallUpdate(ProgressBox* pbox, const std::string url, const std::string version) -> Result {
+auto InstallUpdateFile(ProgressBox* pbox, const std::string url, const std::string version) -> Result {
     static const fs::FsPath zip_out{"/switch/sphaira/cache/update.zip"};
     static const fs::FsPath staged_nro{"/switch/sphaira/cache/update.nro.tmp"};
     static const fs::FsPath backup_nro{"/switch/sphaira/cache/update.nro.backup"};
@@ -422,6 +426,7 @@ auto InstallUpdate(ProgressBox* pbox, const std::string url, const std::string v
         const auto result = curl::Api().ToFile(
             curl::Url{url},
             curl::Path{download_path},
+            curl::Flags{curl::Flag_Verify},
             curl::OnProgress{pbox->OnDownloadProgressCallback()}
         );
 
@@ -461,7 +466,7 @@ auto InstallUpdate(ProgressBox* pbox, const std::string url, const std::string v
     // 3. Validate the embedded NACP and expected release version.
     NacpStruct staged_nacp{};
     R_UNLESS(R_SUCCEEDED(nro_get_nacp(staged_nro, staged_nacp)), Result_MainDownloadedUpdateInvalid);
-    R_UNLESS(nro_is_sphaira(staged_nacp), Result_MainDownloadedUpdateInvalid);
+    R_UNLESS(IsLeylak(staged_nacp), Result_MainDownloadedUpdateInvalid);
     const auto expected_version = App::GetVersionFromString(version.c_str());
     const auto staged_version = App::GetVersionFromString(staged_nacp.display_version);
     R_UNLESS(staged_version && (!expected_version || staged_version == expected_version), Result_MainDownloadedUpdateInvalid);
@@ -491,7 +496,7 @@ auto InstallUpdate(ProgressBox* pbox, const std::string url, const std::string v
     const auto installed_version = R_SUCCEEDED(installed_nacp_result)
         ? App::GetVersionFromString(installed_nacp.display_version)
         : 0;
-    if (R_FAILED(installed_nacp_result) || !nro_is_sphaira(installed_nacp) || installed_version != staged_version) {
+    if (R_FAILED(installed_nacp_result) || !IsLeylak(installed_nacp) || installed_version != staged_version) {
         log_write("[UPD] installed update failed verification, restoring backup\n");
         const auto restore_result = pbox->CopyFile(&fs, backup_nro, exe_path);
         if (R_FAILED(restore_result)) {
@@ -518,7 +523,7 @@ auto InstallUpdate(ProgressBox* pbox, const std::string url, const std::string v
         }
         NacpStruct nacp{};
         if (R_SUCCEEDED(nro_get_nacp(path, nacp))) {
-            if (nro_is_sphaira(nacp) && nro_is_native(path)) {
+            if (IsLeylak(nacp) && nro_is_native(path)) {
                 pbox->NewTransfer(path);
                 const auto secondary_result = pbox->CopyFile(&fs, staged_nro, path);
                 if (R_FAILED(secondary_result)) {
@@ -616,6 +621,10 @@ auto GetMenuMenuEntries() -> std::span<const MiscMenuEntry> {
     }();
 
     return entries;
+}
+
+auto InstallUpdate(ProgressBox* pbox, const std::string& url, const std::string& version) -> Result {
+    return InstallUpdateFile(pbox, url, version);
 }
 
 MainMenu::MainMenu() {
@@ -911,7 +920,7 @@ void MainMenu::StartUpdateInstall() {
     }
 
     App::Push<ProgressBox>(0, "Downloading "_i18n, "Sphaira " + m_update_version, [this](auto pbox) -> Result {
-        return InstallUpdate(pbox, m_update_url, m_update_version);
+        return InstallUpdateFile(pbox, m_update_url, m_update_version);
     }, [this](Result rc){
         App::PushErrorBox(rc, "Failed to install update"_i18n);
         if (R_SUCCEEDED(rc)) {
