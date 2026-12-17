@@ -35,7 +35,8 @@ constexpr Color BACK{0x1C, 0x2B, 0x4A}, SHAPE{0x22, 0x33, 0x56}, CARD{0x27, 0x39
     PRIMARY{0xF0, 0xE2, 0xFF}, ON_PRIMARY{0x1C, 0x2B, 0x4A}, SECOND{0x3A, 0x4F, 0xA3}, PETAL_OUT{0x6E, 0x8F, 0xE0}, PETAL_IN{0xA7, 0xB8, 0xFF};
 
 SDL_Renderer* R;
-size_t g_language{};
+size_t g_language{}, g_script{}; // what is said, and whose signs are used for it
+float g_fade = 1, g_down{}; // of all that is drawn: how much is seen, and how far it is moved down
 auto T(lang::Id id) -> const char* { return lang::LANGUAGES[g_language].text[id]; }
 
 // ---- shapes: white pictures with smooth edges, that get their color when drawn.
@@ -54,11 +55,13 @@ auto Mask(int w, int h, const std::function<bool(float, float)>& inside) -> SDL_
 
 void Draw(SDL_Texture* t, float x, float y, float w, float h, Color c, float angle = 0, SDL_FPoint pivot = {}) {
     SDL_SetTextureColorMod(t, c.r, c.g, c.b);
-    SDL_SetTextureAlphaMod(t, c.a);
-    const SDL_FRect to{x * K, y * K, w * K, h * K};
+    SDL_SetTextureAlphaMod(t, static_cast<u8>(c.a * g_fade));
+    const SDL_FRect to{x * K, (y + g_down) * K, w * K, h * K};
     pivot = {pivot.x * K, pivot.y * K};
     SDL_RenderCopyExF(R, t, nullptr, &to, angle, &pivot, SDL_FLIP_NONE);
 }
+
+void DrawShape(SDL_Texture* t, float x, float y, float w, float h, Color c) { Draw(t, x, y, w, h, c); }
 
 void Round(float x, float y, float w, float h, float r, Color c) {
     static std::map<std::array<int, 3>, SDL_Texture*> cache;
@@ -86,7 +89,7 @@ struct Glyph { SDL_Texture* t; int w, h, x, y; float advance; };
 
 // the same sign can look different in Chinese and in Japanese: the font of the language goes first.
 auto SystemFace(u32 code) -> FT_Face {
-    const std::string_view is{lang::LANGUAGES[g_language].code};
+    const std::string_view is{lang::LANGUAGES[g_script].code};
     const size_t first = is == "zh-Hans" ? 1 : is == "zh-Hant" ? 3 : is == "ko" ? 4 : 0;
     if (first < g_system.size() && code > 0x2E80 && FT_Get_Char_Index(g_system[first], code)) return g_system[first];
     for (const auto face : g_system) if (FT_Get_Char_Index(face, code)) return face;
@@ -208,6 +211,33 @@ void Burst(SDL_Texture* wave, float x, float y, float t) {
 
 struct Button { float x, y, w, h; };
 
+// ---- the page on which a language is chosen.
+struct Picker {
+    static constexpr int COLUMNS = 3, COUNT = std::size(lang::LANGUAGES);
+    static constexpr Button SHEET{110, 34, 1060, 652}, BACK_TO{930, 62, 200, 48};
+
+    bool open{};
+    int at{};
+    float shown{}, x{}, y{}; // x and y: where the ring is, it glides
+
+    static auto Cell(int i) -> Button { return {150.f + i % COLUMNS * 330, 136.f + i / COLUMNS * 86, 320, 74}; }
+
+    void Open() {
+        open = true;
+        at = g_language;
+        x = Cell(at).x, y = Cell(at).y;
+    }
+
+    void Move(int dx, int dy) {
+        const int column = at % COLUMNS + dx, to = at + dx + dy * COLUMNS;
+        if (column >= 0 && column < COLUMNS && to >= 0 && to < COUNT) at = to;
+        else if (dy > 0 && at / COLUMNS < (COUNT - 1) / COLUMNS) at = COUNT - 1;
+    }
+
+    void Draw(const std::function<bool(const Button&)>& held);
+};
+
+
 auto Pill(const Button& b, const char* key, const std::string& label, Color back, Color ink, bool pressed) {
     const float g = pressed ? 3 : 0;
     Round(b.x + g, b.y + g, b.w - g * 2, b.h - g * 2, b.h / 2, back);
@@ -220,6 +250,42 @@ auto Name(const core::Nro& nro) -> std::string {
     if (!nro.ok) return "—";
     if (nro.name.empty()) return "hbmenu";
     return nro.version.empty() ? nro.name : nro.name + " " + nro.version;
+}
+
+void Picker::Draw(const std::function<bool(const Button&)>& held) {
+    shown += ((open ? 1 : 0) - shown) * .22f;
+    if (!open && shown < .01f) { shown = 0; return; }
+    const auto to = Cell(at);
+    x += (to.x - x) * .35f, y += (to.y - y) * .35f;
+
+    static const auto tick = Mask(48, 48, [](float px, float py) {
+        const auto far = [&](float ax, float ay, float bx, float by) {
+            const float t = std::clamp(((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / ((bx - ax) * (bx - ax) + (by - ay) * (by - ay)), 0.f, 1.f);
+            return std::hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay));
+        };
+        return std::min(far(10, 25, 20, 35), far(20, 35, 39, 14)) <= 3.2f;
+    });
+
+    g_fade = shown;
+    SDL_SetRenderDrawColor(R, 0x0C, 0x14, 0x28, static_cast<u8>(190 * shown));
+    SDL_RenderFillRect(R, nullptr);
+    g_down = (1 - shown) * 70;
+    Round(SHEET.x, SHEET.y, SHEET.w, SHEET.h, 40, SHAPE);
+    Text("Language", 152, 100, 42, 700, INK);
+    Pill(BACK_TO, "B", T(lang::Back), CARD, INK, held(BACK_TO));
+    Round(x - 6, y - 6, to.w + 12, to.h + 12, 30, PETAL_IN);
+    Round(x - 3, y - 3, to.w + 6, to.h + 6, 27, SHAPE);
+    for (int i = 0; i < COUNT; i++) {
+        const auto b = Cell(i);
+        const bool chosen = i == static_cast<int>(g_language);
+        const float g = held(b) ? 3 : 0;
+        Round(b.x + g, b.y + g, b.w - g * 2, b.h - g * 2, 24, chosen ? PRIMARY : CARD);
+        g_script = i;
+        Text(lang::LANGUAGES[i].name, b.x + 28, b.y + 46, 26, 450, chosen ? ON_PRIMARY : INK);
+        g_script = g_language;
+        if (chosen) DrawShape(tick, b.x + b.w - 58, b.y + 21, 32, 32, ON_PRIMARY);
+    }
+    g_fade = 1, g_down = 0;
 }
 
 // the language that was chosen in Leylak, or that of the console.
@@ -280,7 +346,10 @@ int main(int, char**) {
     };
     const auto shape_a = cookie(10, .06f), shape_b = cookie(7, .09f);
 
-    g_language = Language();
+    g_language = g_script = Language();
+    Picker picker;
+    PadRepeater repeater;
+    padRepeaterInitialize(&repeater, 20, 6);
     auto state = core::Look();
     core::Job job;
     std::thread worker;
@@ -329,6 +398,9 @@ int main(int, char**) {
         while (SDL_PollEvent(&event)) {}
         padUpdate(&pad);
         u64 down = padGetButtonsDown(&pad);
+        constexpr u64 WAYS = HidNpadButton_AnyUp | HidNpadButton_AnyDown | HidNpadButton_AnyLeft | HidNpadButton_AnyRight;
+        padRepeaterUpdate(&repeater, padGetButtons(&pad) & WAYS);
+        down = (down & ~WAYS) | padRepeaterGetButtons(&repeater);
         HidTouchScreenState touch{};
         hidGetTouchScreenStates(&touch, 1);
         static float tx{}, ty{};
@@ -347,6 +419,11 @@ int main(int, char**) {
             if (s.what == "A") down |= HidNpadButton_A;
             else if (s.what == "X") down |= HidNpadButton_X;
             else if (s.what == "minus") down |= HidNpadButton_Minus;
+            else if (s.what == "B") down |= HidNpadButton_B;
+            else if (s.what == "up") down |= HidNpadButton_Up;
+            else if (s.what == "down") down |= HidNpadButton_Down;
+            else if (s.what == "left") down |= HidNpadButton_Left;
+            else if (s.what == "right") down |= HidNpadButton_Right;
             else if (s.what == "plus") down |= HidNpadButton_Plus;
             else if (s.what == "tap") tap = true, tx = s.x, ty = s.y;
             else shot = s.what;
@@ -370,11 +447,21 @@ int main(int, char**) {
         const Button first{560, 452, 640, 68}, second{560, 536, 640, 68}, tongue{560, 650, 400, 48}, exit{980, 650, 220, 48};
         const auto on = [&](const Button& b) { return tx >= b.x && tx < b.x + b.w && ty >= b.y && ty < b.y + b.h; };
         const auto hit = [&](const Button& b) { return tap && on(b); };
-        const auto held = [&](const Button& b) { return touch.count && on(b); };
-        if (!busy) {
+        const auto held = [&](const Button& b) { return touch.count && !picker.open && on(b); };
+        if (picker.open) {
+            if (down & HidNpadButton_AnyUp) picker.Move(0, -1);
+            if (down & HidNpadButton_AnyDown) picker.Move(0, 1);
+            if (down & HidNpadButton_AnyLeft) picker.Move(-1, 0);
+            if (down & HidNpadButton_AnyRight) picker.Move(1, 0);
+            bool choose = down & HidNpadButton_A;
+            for (int i = 0; i < Picker::COUNT; i++) if (hit(Picker::Cell(i))) picker.at = i, choose = true;
+            if (choose) g_language = g_script = picker.at;
+            if (choose || (down & (HidNpadButton_B | HidNpadButton_Minus)) || hit(Picker::BACK_TO) || (tap && !on(Picker::SHEET))) picker.open = false;
+            else if (down & HidNpadButton_Plus) quit = true;
+        } else if (!busy) {
             if ((down & HidNpadButton_A) || hit(first)) start(true);
             else if (((down & HidNpadButton_X) || hit(second)) && state.backup.ok) start(false);
-            else if ((down & HidNpadButton_Minus) || hit(tongue)) g_language = (g_language + 1) % std::size(lang::LANGUAGES);
+            else if ((down & HidNpadButton_Minus) || hit(tongue)) picker.Open();
             else if ((down & HidNpadButton_Plus) || hit(exit)) quit = true;
         }
 
@@ -442,6 +529,7 @@ int main(int, char**) {
             Text(lang::LANGUAGES[g_language].name, tongue.x + tongue.w - 24, tongue.y + 31, 21, 450, SOFT, Align::Right);
             Pill(exit, "+", T(lang::Exit), CARD, INK, held(exit));
         }
+        picker.Draw([&](const Button& b) { return touch.count && picker.open && on(b); });
 
 #ifdef TEST
         if (!shot.empty()) {
