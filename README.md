@@ -26,7 +26,16 @@
 - **Files**, a built-in file manager with list and grid view and thumbnails
 - **Gestures**: back from the edge, swipe up to go home, pull down on the left to lock and on the right for quick settings
 - Works with touch and with the controller
-- English and Turkish
+- **17 languages** to choose from
+
+<details>
+<summary>All languages</summary>
+
+Deutsch, English, Español, Français, Italiano, Magyar, Nederlands, Português, Svenska, Tiếng Việt, Türkçe, Русский, Українська, 日本語, 한국어, 简体中文, 繁體中文
+
+The new parts of Leylak (lock screen, home screen and settings) are in English and Turkish so far. With another language they are shown in English, and the menus that come from Sphaira in your language.
+
+</details>
 
 <p align="center"><img src="docs/clocks.webp" alt="Some of the clocks" width="560"></p>
 

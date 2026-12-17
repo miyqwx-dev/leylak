@@ -8,7 +8,7 @@
         "url": "https://github.com/miyqwx-dev/leylak",
         "license": "GPL-3.0",
         "description": "A Material 3 home for your homebrew",
-        "details": "A homebrew menu with the look and feel of a Pixel.\\n- Lock screen with 127 clocks, and a clock widget for the home screen\\n- Colors that follow your wallpaper, in light and dark\\n- Dock, drag and drop, and folders in any size\\n- App drawer with search and six icon shapes\\n- Quick settings, gestures and a built-in file manager\\n- Works with touch and with the controller\\n- English and Turkish\\n\\nLeylak is a fork of Sphaira by ITotalJustice and contributors. The lock screen clocks come from Project Mist OS (Mistify by kenway214).\\n\\nFor all features, open the homebrew menu over a game and not from the album.\\n\\nAI use: Co-written with AI. AI also used for: icon/banner art, description text."
+        "details": "A homebrew menu with the look and feel of a Pixel.\\n- Lock screen with 127 clocks, and a clock widget for the home screen\\n- Colors that follow your wallpaper, in light and dark\\n- Dock, drag and drop, and folders in any size\\n- App drawer with search and six icon shapes\\n- Quick settings, gestures and a built-in file manager\\n- Works with touch and with the controller\\n- 17 languages (the new screens are in English and Turkish so far)\\n\\nLeylak is a fork of Sphaira by ITotalJustice and contributors. The lock screen clocks come from Project Mist OS (Mistify by kenway214).\\n\\nFor all features, open the homebrew menu over a game and not from the album.\\n\\nAI use: Co-written with AI. AI also used for: icon/banner art, description text."
     },
     "assets": [
         {
