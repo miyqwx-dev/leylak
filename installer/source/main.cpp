@@ -1,5 +1,6 @@
 // Leylak Installer: one screen, one button to install and one to go back.
 #include "core.hpp"
+#include "lang.hpp"
 
 #include <switch.h>
 #include <SDL2/SDL.h>
@@ -14,7 +15,9 @@
 #include <functional>
 #include <map>
 #include <string>
+#include <string_view>
 #include <thread>
+#include <tuple>
 #include <vector>
 
 #ifdef TEST
@@ -32,8 +35,8 @@ constexpr Color BACK{0x1C, 0x2B, 0x4A}, SHAPE{0x22, 0x33, 0x56}, CARD{0x27, 0x39
     PRIMARY{0xF0, 0xE2, 0xFF}, ON_PRIMARY{0x1C, 0x2B, 0x4A}, SECOND{0x3A, 0x4F, 0xA3}, PETAL_OUT{0x6E, 0x8F, 0xE0}, PETAL_IN{0xA7, 0xB8, 0xFF};
 
 SDL_Renderer* R;
-bool g_turkish{};
-auto L(const char* tr, const char* en) -> const char* { return g_turkish ? tr : en; }
+size_t g_language{};
+auto T(lang::Id id) -> const char* { return lang::LANGUAGES[g_language].text[id]; }
 
 // ---- shapes: white pictures with smooth edges, that get their color when drawn.
 auto Mask(int w, int h, const std::function<bool(float, float)>& inside) -> SDL_Texture* {
@@ -76,17 +79,25 @@ void Round(float x, float y, float w, float h, float r, Color c) {
 
 // ---- text
 FT_Library g_ft;
-FT_Face g_face, g_system;
+FT_Face g_face;
+std::vector<FT_Face> g_system; // of the console: one for each group of languages
 
 struct Glyph { SDL_Texture* t; int w, h, x, y; float advance; };
 
-auto GetGlyph(u32 code, int size, int weight) -> const Glyph& {
-    static std::map<std::array<u32, 3>, Glyph> cache;
-    const std::array<u32, 3> key{code, static_cast<u32>(size), static_cast<u32>(weight)};
+// the same sign can look different in Chinese and in Japanese: the font of the language goes first.
+auto SystemFace(u32 code) -> FT_Face {
+    const std::string_view is{lang::LANGUAGES[g_language].code};
+    const size_t first = is == "zh-Hans" ? 1 : is == "zh-Hant" ? 3 : is == "ko" ? 4 : 0;
+    if (first < g_system.size() && code > 0x2E80 && FT_Get_Char_Index(g_system[first], code)) return g_system[first];
+    for (const auto face : g_system) if (FT_Get_Char_Index(face, code)) return face;
+    return g_system.empty() ? g_face : g_system[0];
+}
+
+auto GetGlyph(u32 code, int size, bool own) -> const Glyph& {
+    static std::map<std::tuple<u32, int, FT_Face>, Glyph> cache;
+    const auto face = own ? g_face : SystemFace(code);
+    const std::tuple key{code, size, face};
     if (const auto it = cache.find(key); it != cache.end()) return it->second;
-    // the thick letters are of our own font, the rest and what it does not have of the console's.
-    const bool own = !g_system || (weight >= 600 && FT_Get_Char_Index(g_face, code));
-    const auto face = own ? g_face : g_system;
     FT_Set_Pixel_Sizes(face, 0, std::lround(size * K));
     Glyph g{};
     if (!FT_Load_Char(face, code, FT_LOAD_RENDER | FT_LOAD_NO_HINTING)) {
@@ -107,15 +118,19 @@ enum class Align { Left, Center, Right };
 
 // y is the line the letters stand on. returns the width.
 auto Text(const std::string& s, float x, float y, int size, int weight, Color c, Align align = Align::Left, bool draw = true) -> float {
-    const auto each = [&](const auto& f) {
+    const auto codes = [&](const auto& f) {
         for (const u8* p = reinterpret_cast<const u8*>(s.c_str()); *p;) {
             u32 code;
             const auto n = decode_utf8(&code, p);
             if (n <= 0) break;
             p += n;
-            f(GetGlyph(code, size, weight));
+            f(code);
         }
     };
+    // the thick letters are of our own font, when it has all that are in the text.
+    bool own = weight >= 600;
+    codes([&](u32 code) { own = own && FT_Get_Char_Index(g_face, code); });
+    const auto each = [&](const auto& f) { codes([&](u32 code) { f(GetGlyph(code, size, own)); }); };
     float w{};
     each([&](const Glyph& g) { w += g.advance; });
     if (!draw) return w / K;
@@ -125,6 +140,12 @@ auto Text(const std::string& s, float x, float y, int size, int weight, Color c,
         at += g.advance;
     });
     return w / K;
+}
+
+// the size at which it fits.
+auto Size(const std::string& s, float w, int size, int weight) -> int {
+    const float is = Text(s, 0, 0, size, weight, {}, Align::Left, false);
+    return is > w ? static_cast<int>(size * w / is) : size;
 }
 
 // cuts what does not fit.
@@ -192,7 +213,7 @@ auto Pill(const Button& b, const char* key, const std::string& label, Color back
     Round(b.x + g, b.y + g, b.w - g * 2, b.h - g * 2, b.h / 2, back);
     Round(b.x + 16, b.y + b.h / 2 - 17, 34, 34, 17, ink);
     Text(key, b.x + 33, b.y + b.h / 2 + 7, 20, 700, back, Align::Center);
-    Text(Fit(label, b.w - 94, 23, 650), b.x + 64, b.y + b.h / 2 + 8, 23, 650, ink);
+    Text(label, b.x + 64, b.y + b.h / 2 + 8, Size(label, b.w - 94, 23, 650), 650, ink);
 }
 
 auto Name(const core::Nro& nro) -> std::string {
@@ -201,15 +222,27 @@ auto Name(const core::Nro& nro) -> std::string {
     return nro.version.empty() ? nro.name : nro.name + " " + nro.version;
 }
 
-// the language that was chosen in Leylak.
-auto Turkish() -> bool {
-    bool is{};
+// the language that was chosen in Leylak, or that of the console.
+auto Language() -> size_t {
+    int chosen{};
     if (auto f = std::fopen("sdmc:/config/sphaira/config.ini", "r")) {
         char line[256];
-        while (std::fgets(line, sizeof(line), f)) if (!std::strncmp(line, "leylak_language=16", 18)) is = true;
+        while (std::fgets(line, sizeof(line), f)) std::sscanf(line, "leylak_language=%d", &chosen);
         std::fclose(f);
     }
-    return is;
+    if (chosen > 0 && chosen <= static_cast<int>(std::size(lang::LANGUAGES))) return chosen - 1;
+    u64 code{};
+    if (R_SUCCEEDED(setInitialize())) {
+        setGetSystemLanguage(&code);
+        setExit();
+    }
+    char text[9]{};
+    std::memcpy(text, &code, 8);
+    std::string_view is{text};
+    if (is == "zh-CN") is = "zh-Hans";
+    if (is == "zh-TW") is = "zh-Hant";
+    for (size_t i = 0; i < std::size(lang::LANGUAGES); i++) if (is.starts_with(lang::LANGUAGES[i].code)) return i;
+    return 0;
 }
 
 enum class Outcome { None, Installed, Restored, Failed };
@@ -233,15 +266,21 @@ int main(int, char**) {
     SDL_SetRenderDrawBlendMode(R, SDL_BLENDMODE_BLEND);
     FT_Init_FreeType(&g_ft);
     FT_New_Face(g_ft, "romfs:/font.ttf", 0, &g_face);
-    if (PlFontData font; R_SUCCEEDED(plGetSharedFontByType(&font, PlSharedFontType_Standard))) {
-        FT_New_Memory_Face(g_ft, static_cast<const FT_Byte*>(font.address), font.size, 0, &g_system);
+    for (const auto type : {PlSharedFontType_Standard, PlSharedFontType_ChineseSimplified, PlSharedFontType_ExtChineseSimplified, PlSharedFontType_ChineseTraditional, PlSharedFontType_KO}) {
+        PlFontData font;
+        FT_Face face;
+        if (R_SUCCEEDED(plGetSharedFontByType(&font, type)) && !FT_New_Memory_Face(g_ft, static_cast<const FT_Byte*>(font.address), font.size, 0, &face)) g_system.push_back(face);
     }
+#ifdef TEST
+    // the emulator has no signs of Asia.
+    for (const auto path : {"sdmc:/config/rec/cjk1.ttc", "sdmc:/config/rec/cjk2.ttc"}) if (FT_Face face; !FT_New_Face(g_ft, path, 0, &face)) g_system.push_back(face);
+#endif
     const auto cookie = [](int n, float a) {
         return Mask(640, 640, [=](float x, float y) { x -= 320, y -= 320; return std::hypot(x, y) <= 300 * (1 + a * std::cos(n * std::atan2(y, x))) / (1 + a); });
     };
     const auto shape_a = cookie(10, .06f), shape_b = cookie(7, .09f);
 
-    g_turkish = Turkish();
+    g_language = Language();
     auto state = core::Look();
     core::Job job;
     std::thread worker;
@@ -328,14 +367,14 @@ int main(int, char**) {
         }
 
         const bool busy = job.running;
-        const Button first{560, 452, 640, 68}, second{560, 536, 640, 68}, lang{560, 650, 220, 48}, exit{980, 650, 220, 48};
+        const Button first{560, 452, 640, 68}, second{560, 536, 640, 68}, tongue{560, 650, 400, 48}, exit{980, 650, 220, 48};
         const auto on = [&](const Button& b) { return tx >= b.x && tx < b.x + b.w && ty >= b.y && ty < b.y + b.h; };
         const auto hit = [&](const Button& b) { return tap && on(b); };
         const auto held = [&](const Button& b) { return touch.count && on(b); };
         if (!busy) {
             if ((down & HidNpadButton_A) || hit(first)) start(true);
             else if (((down & HidNpadButton_X) || hit(second)) && state.backup.ok) start(false);
-            else if ((down & HidNpadButton_Minus) || hit(lang)) g_turkish = !g_turkish;
+            else if ((down & HidNpadButton_Minus) || hit(tongue)) g_language = (g_language + 1) % std::size(lang::LANGUAGES);
             else if ((down & HidNpadButton_Plus) || hit(exit)) quit = true;
         }
 
@@ -356,51 +395,52 @@ int main(int, char**) {
 
         std::string title, line;
         if (busy) {
-            title = installing ? L("Yükleniyor…", "Installing…") : L("Geri alınıyor…", "Going back…");
-            line = !installing ? L("Eski menün yerine konuyor.", "Your old menu is being put back.")
-                : job.progress < .75f ? L("En yeni Leylak alınıyor.", "Getting the newest Leylak.")
-                : L("Eski menün saklanıyor, Leylak yerine konuyor.", "Keeping your old menu and putting Leylak in its place.");
+            title = installing ? T(lang::Installing) : T(lang::GoingBack);
+            line = !installing ? T(lang::PuttingBack)
+                : job.progress < .75f ? T(lang::Getting)
+                : T(lang::Keeping);
         } else if (result == Outcome::Failed) {
-            title = L("Olmadı", "That did not work");
-            line = error == core::Error::NoLeylak ? L("Leylak indirilemedi. İnternetini kontrol et.", "Leylak could not be downloaded. Check your internet.")
-                : error == core::Error::Backup ? L("Eski menün saklanamadı, hiçbir şey değişmedi.", "Your old menu could not be kept, so nothing changed.")
-                : error == core::Error::NoBackup ? L("Saklanan bir menü yok.", "There is no menu to go back to.")
-                : L("SD karta yazılamadı. Menün yerinde duruyor.", "The SD card could not be written. Your menu is still there.");
+            title = T(lang::Failed);
+            line = error == core::Error::NoLeylak ? T(lang::NoLeylak)
+                : error == core::Error::Backup ? T(lang::NoBackup)
+                : error == core::Error::NoBackup ? T(lang::NothingKept)
+                : T(lang::NoWrite);
         } else if (result == Outcome::Installed) {
-            title = L("Leylak hazır", "Leylak is ready");
-            line = offline ? L("İnternet yoktu, SD karttaki kopya kullanıldı.", "There was no internet, so the copy on the SD card was used.")
-                : L("Homebrew menün artık Leylak. Açmak için çık.", "It is your homebrew menu now. Exit to open it.");
+            title = T(lang::Ready);
+            line = offline ? T(lang::UsedCopy)
+                : T(lang::ReadyInfo);
         } else if (result == Outcome::Restored) {
-            title = L("Eski menün geri geldi", "Your old menu is back");
-            line = L("Leylak, uygulama olarak SD kartında duruyor.", "Leylak is still on your SD card, as an app.");
+            title = T(lang::Restored);
+            line = T(lang::RestoredInfo);
         } else if (state.active) {
-            title = L("Leylak varsayılan menün", "Leylak is your menu");
-            line = L("Güncelleyebilir ya da eski menüne dönebilirsin.", "You can update it, or go back to your old menu.");
+            title = T(lang::Active);
+            line = T(lang::ActiveInfo);
         } else {
-            title = L("Leylak menün olsun", "Make Leylak your menu");
-            line = L("Şimdiki menün saklanır, tek tuşla geri alırsın.", "Your menu is kept, and one button brings it back.");
+            title = T(lang::Start);
+            line = T(lang::StartInfo);
         }
-        Text(title, 560, 170, 52, 700, INK);
-        Text(Fit(line, 640, 24, 450), 560, 214, 24, 450, SOFT);
+        Text(title, 560, 170, Size(title, 640, 52, 700), 700, INK);
+        Text(line, 560, 214, Size(line, 640, 24, 450), 450, SOFT);
 
         const auto row = [&](float y, const char* what, const std::string& value) {
             Text(what, 590, y, 21, 450, SOFT);
             Text(Fit(value, 330, 21, 450), 1170, y, 21, 450, INK, Align::Right);
         };
         Round(560, 252, 640, 168, 28, CARD);
-        row(294, L("Varsayılan menü", "Default menu"), Name(state.menu));
-        row(343, L("SD karttaki Leylak", "Leylak on the SD card"), state.leylak.ok ? state.leylak.version : "—");
-        row(392, L("Saklanan menü", "Menu that is kept"), Name(state.backup));
+        row(294, T(lang::DefaultMenu), Name(state.menu));
+        row(343, T(lang::OnCard), state.leylak.ok ? state.leylak.version : "—");
+        row(392, T(lang::Kept), Name(state.backup));
 
         if (busy) {
             Round(560, 474, 640, 24, 12, CARD);
             Round(560, 474, 24 + 616 * std::clamp<float>(job.progress, 0, 1), 24, 12, PRIMARY);
-            Text(L("Konsolu kapatma.", "Do not turn off the console."), 560, 536, 21, 450, SOFT);
+            Text(T(lang::DoNotTurnOff), 560, 536, 21, 450, SOFT);
         } else {
-            Pill(first, "A", state.active ? L("Leylak'ı güncelle", "Update Leylak") : L("Leylak'ı varsayılan yap", "Make Leylak the default"), PRIMARY, ON_PRIMARY, held(first));
-            if (state.backup.ok) Pill(second, "X", (g_turkish ? "Geri al: " : "Go back to ") + Name(state.backup), SECOND, INK, held(second));
-            Pill(lang, "−", "Language", CARD, INK, held(lang));
-            Pill(exit, "+", L("Çık", "Exit"), CARD, INK, held(exit));
+            Pill(first, "A", state.active ? T(lang::Update) : T(lang::MakeDefault), PRIMARY, ON_PRIMARY, held(first));
+            if (state.backup.ok) Pill(second, "X", std::string{T(lang::GoBack)} + " " + Name(state.backup), SECOND, INK, held(second));
+            Pill(tongue, "−", "Language", CARD, INK, held(tongue));
+            Text(lang::LANGUAGES[g_language].name, tongue.x + tongue.w - 24, tongue.y + 31, 21, 450, SOFT, Align::Right);
+            Pill(exit, "+", T(lang::Exit), CARD, INK, held(exit));
         }
 
 #ifdef TEST
@@ -417,7 +457,7 @@ int main(int, char**) {
     if (auto f = std::fopen("sdmc:/config/rec/inst.end", "w")) std::fclose(f);
 #endif
     if (worker.joinable()) worker.join();
-    if (g_system) FT_Done_Face(g_system);
+    for (const auto face : g_system) FT_Done_Face(face);
     FT_Done_Face(g_face);
     FT_Done_FreeType(g_ft);
     SDL_DestroyRenderer(R);
